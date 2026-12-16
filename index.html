@@ -1336,8 +1336,9 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
     <ul class="nav-sublist">
       <li><a href="#sim-nsr"><span>Simulador V(φ) y plano (n<sub>s</sub>, r)</span><span class="nav-frame-tag">Lab 4</span></a></li>
       <li><a href="#ejemplos-resueltos"><span>Ejemplos 1 y 2 paso a paso</span><span class="nav-frame-tag">Modelo</span></a></li>
+      <li><a href="#solucion-numerica"><span>Solución Numérica vs. Slow-Roll</span><span class="nav-frame-tag">Paper</span></a></li>
       <li><a href="#glosario-maestro"><span>Glosario Maestro Buscable</span><span class="nav-frame-tag">Ref</span></a></li>
-      <li><a href="#bibliografia-tesis"><span>Bibliografía de la Tesis</span><span class="nav-frame-tag">[1–24]</span></a></li>
+      <li><a href="#bibliografia-tesis"><span>Bibliografía de la Tesis</span><span class="nav-frame-tag">[1–25]</span></a></li>
     </ul>
   </div>
 
@@ -3151,8 +3152,9 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
           <ul>
             <li><a href="#sim-nsr"><span class="toc-label">6.1 Simulador Interactivo 4: Potencial Slow-Roll $V(\phi)$ y Plano Observacional $(n_s, r)$</span><span class="toc-dots"></span><span class="toc-pill">Lab Interactivo · Algoritmo 4 Pasos</span></a></li>
 <li><a href="#ejemplos-resueltos"><span class="toc-label">6.2 Ejemplos Resueltos de Principio a Fin (Algoritmo Completo de los 4 Pasos)</span><span class="toc-dots"></span><span class="toc-pill">Modelos Canónicos</span></a></li>
-<li><a href="#glosario-maestro"><span class="toc-label">6.3 Glosario Maestro Interactivo de Símbolos y Conceptos (Frames 1 – 55)</span><span class="toc-dots"></span><span class="toc-pill">Buscador Instantáneo</span></a></li>
-<li><a href="#bibliografia-tesis"><span class="toc-label">6.4 Bibliografía de la Tesis y Fuentes Base del Curso</span><span class="toc-dots"></span><span class="toc-pill">Tesis LFI [1 – 24]</span></a></li>
+<li><a href="#solucion-numerica"><span class="toc-label">6.3 Del Slow-Roll a la Integración Numérica Exacta (Pozo, Zambrano, Villegas et al.)</span><span class="toc-dots"></span><span class="toc-pill">Análisis Numérico · 4 Modelos</span></a></li>
+<li><a href="#glosario-maestro"><span class="toc-label">6.4 Glosario Maestro Interactivo de Símbolos y Conceptos (Frames 1 – 55)</span><span class="toc-dots"></span><span class="toc-pill">Buscador Instantáneo</span></a></li>
+<li><a href="#bibliografia-tesis"><span class="toc-label">6.5 Bibliografía de la Tesis, Paper y Fuentes Base del Curso</span><span class="toc-dots"></span><span class="toc-pill">Tesis &amp; Paper [1 – 25]</span></a></li>
           </ul>
         </nav>
       </div>
@@ -3327,17 +3329,129 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
           
         <footer class="sheet-footer">
           <span class="sheet-source">CAPÍTULO VI · MODELOS Y GLOSARIO · Modelos Canónicos</span>
-          <span class="sheet-page-num">Hoja 27 / 29</span>
+          <span class="sheet-page-num">Hoja 27 / 30</span>
         </footer>
         </article>
 
-        <article class="book-sheet pres-slide" id="glosario-maestro" data-sheet="28">
+        <article class="book-sheet pres-slide" id="solucion-numerica" data-sheet="28">
+          <header class="sheet-header">
+            <div class="sheet-meta-row">
+              <span class="sheet-kicker">CAPÍTULO VI · EXTENSIÓN NUMÉRICA (PAPER)</span>
+              <span class="frame-pill">SRA vs. Numérico · 4 Modelos</span>
+            </div>
+            <h3 class="sheet-title"><span class="sec-num">6.3</span> Del Slow-Roll a la Integración Numérica Exacta (Pozo, Zambrano, Villegas et al.)</h3>
+          </header>
+          <div class="col-full">
+    <div class="summary-callout">
+      <div class="callout-label">Extensión de investigación · Pozo, Zambrano, Villegas, Hernández-Jiménez &amp; Rojas [25]</div>
+      <p>
+        Más allá de la aproximación <em>slow-roll</em> (SRA), es posible resolver exactamente las ecuaciones acopladas de fondo y perturbaciones lineales. En el artículo <em>Some inflationary models under the light of Planck 2018 results</em> [25], se parte de las condiciones iniciales <em>slow-roll</em> y se integra numéricamente (NR) el sistema completo en tiempo físico $t$ para cuatro modelos: <strong>Natural Inflation</strong>, <strong>Hilltop Cuártico</strong>, <strong>Starobinsky ($R^2$)</strong> y <strong>Large Field Inflation ($V \propto \phi^p$ con $p=2/3, 4/3$)</strong>.
+      </p>
+    </div>
+
+    <div class="pillar pillar-key">
+      <div class="pillar-title">1. Metodología Numérica en Dos Etapas y Unificación de Notación</div>
+      <p>
+        Manteniendo $M_{\mathrm{P}}$ explícita y denotando las derivadas respecto al campo con subíndice ($V_\phi \equiv \partial_\phi V$) para reservar la prima ($' \equiv d/d\tau$) al tiempo conforme $d\tau = dt/a$:
+      </p>
+      <ul>
+        <li><strong>Fondo exacto:</strong> se integran $H^2 = \frac{1}{3M_{\mathrm{P}}^2}\left[V(\phi) + \frac{1}{2}\dot{\phi}^2\right]$ y $\ddot{\phi} + 3H\dot{\phi} = -V_\phi$ desde $t_{\mathrm{ini}} = 0$ hasta el fin de inflación $t_{\mathrm{end}}$ (cuando $\epsilon_H = 1$).</li>
+        <li><strong>Perturbaciones $u_k$ y $v_k$ en dos etapas:</strong> (i) profundamente dentro del horizonte ($t \in [0.001\,h_c(k),\, 0.05\,h_c(k)]$, con $h_c(k)$ el tiempo de cruce $k=aH$), se impone el vacío de Bunch–Davies $u_k, v_k \to \frac{1}{\sqrt{2k}}e^{-ik\tau}$ con $\tau \simeq -(aH)^{-1}$; (ii) desde $0.05\,h_c(k)$ hasta $3\,h_c(k)$ (régimen superhorizonte congelado), se integran las ecuaciones completas en $t$ para $k \in [10^{-4}, 10]\,\mathrm{Mpc}^{-1}$.</li>
+        <li><strong>Ajuste espectral:</strong> los espectros $\mathcal{P}_s(k)$ y $\mathcal{P}_t(k)$ se ajustan con leyes de potencias con <em>running</em> ($\alpha_s, \alpha_t$) en las escalas pivote $k_* = 0.05\,\mathrm{Mpc}^{-1}$ (para $A_s, n_s$) y $k_* = 0.002\,\mathrm{Mpc}^{-1}$ (para $r, n_s$).</li>
+      </ul>
+    </div>
+
+    <div class="pillar pillar-defense">
+      <div class="pillar-title">2. ¿Por qué aparece $r = 8\,P_{\mathrm{T}}/P_{\mathrm{S}}$ en el paper frente a $r = \mathcal{P}_h/\mathcal{P}_{\mathcal{R}_c} \approx 16\epsilon$ en este curso?</div>
+      <p>
+        Ambos resultados son físicamente idénticos y siempre producen <strong>$r \simeq 16\epsilon$</strong> en el límite <em>slow-roll</em>. La diferencia en el prefactor ($8$ vs. $1$) proviene únicamente de cómo se normaliza el espectro tensorial:
+      </p>
+      <ul>
+        <li>En este mini-curso (Cap. 5), $\mathcal{P}_h$ representa la potencia tensorial <strong>total sumada sobre las dos polarizaciones independientes</strong> ($+, \times$) y con la convención estándar $\mathcal{P}_h = 2\,\mathcal{P}_{h_{+,\times}} \approx \frac{8H^2}{(2\pi)^2 M_{\mathrm{P}}^2} = \frac{2H^2}{\pi^2 M_{\mathrm{P}}^2}$. Al dividir entre $\mathcal{P}_{\mathcal{R}_c} \approx \frac{H^2}{8\pi^2 M_{\mathrm{P}}^2 \epsilon}$, resulta directamente $r \equiv \frac{\mathcal{P}_h}{\mathcal{P}_{\mathcal{R}_c}} \approx 16\epsilon$.</li>
+        <li>En el paper [25], la función de modo tensorial $v_k = a h$ se define para una amplitud sin incluir el factor $2$ de polarizaciones ni el factor $4$ de normalización tensorial, de modo que en <em>slow-roll</em> se obtiene $P_{\mathrm{T}} \simeq \left(\frac{H}{2\pi M_{\mathrm{P}}}\right)^2 = \frac{1}{8}\mathcal{P}_h$. Por ello, para recuperar el cociente físico observable entre energía tensorial total y escalar, el paper define $r = 8\,\frac{P_{\mathrm{T}}}{P_{\mathrm{S}}}$, que al evaluar $P_{\mathrm{T}}/P_{\mathrm{S}} \simeq 2\epsilon$ reproduce exactamente $r \simeq 16\epsilon$.</li>
+      </ul>
+    </div>
+
+    <div class="pillar pillar-example">
+      <div class="pillar-title">3. Comparativa Slow-Roll (SRA) vs. Solución Numérica (NR) en los 4 Modelos</div>
+      <p>
+        Valores representativos ($k_* = 0.05\,\mathrm{Mpc}^{-1}$ para $\ln(10^{10}A_s)$ y $k_* = 0.002\,\mathrm{Mpc}^{-1}$ para $n_s, r$), expresando $f/M_{\mathrm{P}}$ y $\mu/M_{\mathrm{P}}$ explícitamente en unidades de la masa de Planck reducida:
+      </p>
+      <div style="overflow-x:auto;">
+        <table class="glossary-table" style="width:100%;font-size:0.86rem;">
+          <thead>
+            <tr>
+              <th>Modelo y Potencial</th>
+              <th>Parámetros</th>
+              <th>$N$</th>
+              <th>$n_s$ (SRA → NR)</th>
+              <th>$r$ (SRA → NR)</th>
+              <th>$\ln(10^{10}A_s)$ (SRA → NR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Natural Inflation</strong><br>$\Lambda^4[1+\cos(\phi/f)]$</td>
+              <td>$f/M_{\mathrm{P}} = 5$<br>$f/M_{\mathrm{P}} = 12$</td>
+              <td>$60$<br>$60$</td>
+              <td>$0.9505 \to 0.9484$<br>$0.9642 \to 0.9630$</td>
+              <td>$0.0382 \to 0.0366$<br>$0.1156 \to 0.1137$</td>
+              <td>$3.0634 \to 3.0781$<br>$3.0490 \to 3.0554$</td>
+            </tr>
+            <tr>
+              <td><strong>Hilltop Cuártico</strong><br>$\Lambda^4[1 - (\phi/\mu)^4]$</td>
+              <td>$\mu/M_{\mathrm{P}} = 13$<br>$\mu/M_{\mathrm{P}} = 25$</td>
+              <td>$60$<br>$60$</td>
+              <td>$0.9620 \to 0.9612$<br>$0.9689 \to 0.9683$</td>
+              <td>$0.0101 \to 0.0098$<br>$0.0270 \to 0.0264$</td>
+              <td>$3.0623 \to 3.0700$<br>$3.0572 \to 3.0622$</td>
+            </tr>
+            <tr>
+              <td><strong>Starobinsky ($R^2$)</strong><br>$V_0(1 - e^{-\sqrt{2/3}\,\phi/M_{\mathrm{P}}})^2$</td>
+              <td>Meseta<br>($\alpha = \sqrt{2/3}$)</td>
+              <td>$50$<br>$60$</td>
+              <td>$0.9569 \to 0.9559$<br>$0.9645 \to 0.9638$</td>
+              <td>$0.0052 \to 0.0050$<br>$0.0040 \to \mathbf{0.0035}$</td>
+              <td>$3.0655 \to 3.0751$<br>$3.0620 \to 3.0678$</td>
+            </tr>
+            <tr>
+              <td><strong>Large Field (LFI)</strong><br>$M^4(\phi/M_{\mathrm{P}})^p$</td>
+              <td>$p = 2/3$<br>$p = 4/3$</td>
+              <td>$60$<br>$60$</td>
+              <td>$0.9761 \to 0.9749$<br>$0.9704 \to 0.9694$</td>
+              <td>$0.0479 \to 0.0473$<br>$0.0949 \to 0.0936$</td>
+              <td>$3.0514 \to 3.0517$<br>$3.0486 \to 3.0527$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="summary-callout">
+      <div class="callout-label">Lectura Científica Honesta: Planck 2018 vs. Planck + BICEP/Keck</div>
+      <p>
+        <strong>Resultado metodológico robusto:</strong> en todos los modelos analizados, la integración numérica exacta produce sistemáticamente un valor de <strong>$r$ menor</strong> que la aproximación <em>slow-roll</em>.
+        <br><strong>Contraste con la realidad observacional completa:</strong> aunque al comparar únicamente con Planck 2018 algunos puntos como LFI ($p=2/3, N=60$, $r_{\mathrm{NR}} \approx 0.0473$) logran entrar al límite del $95\%$ CL, la propia colaboración Planck integra sus datos con experimentos dedicados de polarización $B$ como <strong>BICEP/Keck</strong>, cuya cota conjunta exige <strong>$r_{0.05} &lt; 0.036$ al $95\%$ CL</strong>. Bajo esa evidencia real y completa, tanto LFI ($p=2/3, 4/3$) como Natural Inflation (en el rango de $f/M_{\mathrm{P}}$ con $n_s$ viable) quedan en fuerte tensión o descartados: si un modelo resulta insuficiente frente a los datos, la física exige modificarlo o abandonarlo, no defenderlo artificialmente. En cambio, <strong>Starobinsky ($R^2$)</strong> ($r_{\mathrm{NR}} \approx 0.0035, n_s \approx 0.9638$) y <strong>Hilltop</strong> en régimen de meseta plana ($\mu/M_{\mathrm{P}} \lesssim 18$) permanecen firmemente respaldados.
+      </p>
+      <p style="margin-top:8px;">
+        <strong>Nota de trabajo futuro (Hilltop y selección de modelos):</strong> en el Simulador 4 (Sección 6.1) se conserva el Hilltop cuadrático $V_0(1-(\phi/\mu)^2)^2$ ($\mu=10\,M_{\mathrm{P}}$) como referencia pedagógica; queda abierto comparar sistemáticamente qué variante de Hilltop (cuártico vs. cuadrático o de orden superior) y qué familia de potenciales de meseta ofrece el mejor ajuste global frente a Planck + BICEP/Keck y futuros observatorios (CMB-S4, LiteBIRD).
+      </p>
+    </div>
+  </div>
+
+        <footer class="sheet-footer">
+          <span class="sheet-source">CAPÍTULO VI · EXTENSIÓN NUMÉRICA · Pozo, Zambrano, Villegas et al. [25]</span>
+          <span class="sheet-page-num">Hoja 28 / 30</span>
+        </footer>
+        </article>
+
+        <article class="book-sheet pres-slide" id="glosario-maestro" data-sheet="29">
           <header class="sheet-header">
             <div class="sheet-meta-row">
               <span class="sheet-kicker">CAPÍTULO VI · MODELOS Y GLOSARIO</span>
               <span class="frame-pill">Buscador Instantáneo</span>
             </div>
-            <h3 class="sheet-title"><span class="sec-num">6.3</span> Glosario Maestro Interactivo de Símbolos y Conceptos (Frames 1 – 55)</h3>
+            <h3 class="sheet-title"><span class="sec-num">6.4</span> Glosario Maestro Interactivo de Símbolos y Conceptos (Frames 1 – 55)</h3>
           </header>
           <div class="col-full">
     <div class="sim-controls" style="margin-bottom:10px;">
@@ -3485,17 +3599,17 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
           
         <footer class="sheet-footer">
           <span class="sheet-source">CAPÍTULO VI · MODELOS Y GLOSARIO · Buscador Instantáneo</span>
-          <span class="sheet-page-num">Hoja 28 / 29</span>
+          <span class="sheet-page-num">Hoja 29 / 30</span>
         </footer>
         </article>
 
-        <article class="book-sheet pres-slide" id="bibliografia-tesis" data-sheet="29">
+        <article class="book-sheet pres-slide" id="bibliografia-tesis" data-sheet="30">
           <header class="sheet-header">
             <div class="sheet-meta-row">
               <span class="sheet-kicker">CAPÍTULO VI · MODELOS Y GLOSARIO</span>
-              <span class="frame-pill">Tesis LFI [1 – 24]</span>
+              <span class="frame-pill">Tesis &amp; Paper [1 – 25]</span>
             </div>
-            <h3 class="sheet-title"><span class="sec-num">6.4</span> Bibliografía de la Tesis y Fuentes Base del Curso</h3>
+            <h3 class="sheet-title"><span class="sec-num">6.5</span> Bibliografía de la Tesis, Paper y Fuentes Base del Curso</h3>
           </header>
           <div class="col-full">
     <div class="pillar pillar-defense">
@@ -3533,12 +3647,13 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
       <li class="bib-item"><span class="bib-num">[22]</span><div>Bardeen, J. M. <em>Gauge-invariant cosmological perturbations</em>. <strong>Physical Review D</strong> 1980, 22, 1882–1905. <span class="bib-tag">Cap. 3</span></div></li>
       <li class="bib-item"><span class="bib-num">[23]</span><div>Tapia, T.; Rojas, C. <em>Scalar Cosmological Perturbations</em>. 2020; <a class="bib-link" href="https://arxiv.org/abs/2007.04423" target="_blank" rel="noopener noreferrer">arXiv:2007.04423</a>. <span class="bib-tag">Cap. 3–4</span></div></li>
       <li class="bib-item"><span class="bib-num">[24]</span><div>Vilenkin, A. <em>Eternal inflation and chaotic terminology</em>. 2004; <a class="bib-link" href="https://arxiv.org/abs/gr-qc/0409055" target="_blank" rel="noopener noreferrer">arXiv:gr-qc/0409055</a>. <span class="bib-tag">LFI · Cap. 6</span></div></li>
+      <li class="bib-item"><span class="bib-num">[25]</span><div>Pozo, D.; Zambrano, J.; Villegas, I.; Hernández-Jiménez, R.; Rojas, C. <em>Some inflationary models under the light of Planck 2018 results</em>. <strong>Astroparticle Physics</strong> (manuscrito en correcciones). <span class="bib-tag">Paper · Cap. 6.3</span></div></li>
     </ol>
   </div>
           
         <footer class="sheet-footer">
-          <span class="sheet-source">CAPÍTULO VI · MODELOS Y GLOSARIO · Tesis LFI [1 – 24]</span>
-          <span class="sheet-page-num">Hoja 29 / 29</span>
+          <span class="sheet-source">CAPÍTULO VI · MODELOS Y GLOSARIO · Tesis &amp; Paper [1 – 25]</span>
+          <span class="sheet-page-num">Hoja 30 / 30</span>
         </footer>
         </article>
 </section>
