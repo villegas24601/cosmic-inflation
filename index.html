@@ -737,7 +737,7 @@ mark.hl-slate {
 
 .eq-box > .eq-num {
   flex: 0 0 auto;
-  font-family: var(--font-ui);
+  font-family: var(--font-head);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink-muted);
@@ -750,7 +750,7 @@ mark.hl-slate {
 }
 
 .eq-box > .eq-num:hover {
-  color: var(--ink);
+  color: var(--ink-main);
   background: var(--hl-sage);
 }
 
@@ -787,7 +787,7 @@ a.eq-ref {
 a.eq-ref:hover,
 a.eq-ref:focus-visible {
   background: var(--hl-sage);
-  color: var(--ink);
+  color: var(--ink-main);
   outline: none;
 }
 
@@ -796,8 +796,8 @@ a.eq-ref:focus-visible {
   z-index: 9999;
   max-width: min(640px, calc(100vw - 24px));
   min-width: 240px;
-  background: var(--paper-sheet);
-  color: var(--ink);
+  background: var(--sheet-bg, #ffffff);
+  color: var(--ink-main, #1d1e22);
   border: 1.5px solid var(--pen-sage);
   border-radius: 8px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.10);
@@ -820,10 +820,10 @@ a.eq-ref:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-family: var(--font-ui);
+  font-family: var(--font-head);
   font-size: 0.74rem;
   color: var(--ink-muted);
-  border-bottom: 1px solid var(--rule-line);
+  border-bottom: 1px solid var(--rule-soft);
   padding-bottom: 5px;
   margin-bottom: 8px;
 }
