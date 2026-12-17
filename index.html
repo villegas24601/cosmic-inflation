@@ -3427,6 +3427,19 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
       </div>
     </div>
 
+    <div class="pillar pillar-key">
+      <div class="pillar-title">4. Implementación en los Notebooks: Calibración de $M$, Integrador <code>DOP853</code> y Cadenas MCMC</div>
+      <p>
+        En los notebooks computacionales del repositorio (<em>LFI</em>, <em>Planck PR3</em> y <em>CMB</em>) se completan los detalles operativos que conectan la teoría con los datos reales:
+      </p>
+      <ul>
+        <li><strong>Calibración iterativa y autoconsistente de $M$:</strong> partiendo de una semilla inicial $M^{(0)}$, se integra el fondo exacto de Friedmann, se localiza numéricamente el cruce de horizonte $k_* = a(t_{\mathrm{hc}})H(t_{\mathrm{hc}})$ ($k_* = 0.05\,\mathrm{Mpc}^{-1}$) con <code>brentq</code> y se recalibra $M^{(n+1)} = M_0(p, \phi_*^{(n)})$ imponiendo $\mathcal{P}_s(k_*) = A_s \approx 2.1\times 10^{-9}$ hasta convergencia.</li>
+        <li><strong>Ecuación en tiempo cósmico $t$ y espiral compleja:</strong> aplicando $\frac{d}{d\tau} = a\frac{d}{dt}$, la ecuación de Mukhanov–Sasaki se resuelve como $\ddot{v}_k + H\dot{v}_k + \frac{k^2 - z''/z}{a^2}v_k = 0$ mediante el método adaptativo de orden 8 <code>DOP853</code> (<code>rtol=1e-8</code>, <code>atol=1e-10</code>). En el plano complejo $(\mathrm{Re}[\mathcal{R}_{c,k}], \mathrm{Im}[\mathcal{R}_{c,k}])$, el modo describe una <strong>espiral amortiguada</strong> subhorizonte que colapsa al radio constante de congelamiento $|\mathcal{R}_{c,k}^\infty|$.</li>
+        <li><strong>Filtrado infrarrojo y auditoría de paridad:</strong> el ajuste no lineal de $\mathcal{P}_s(k)$ y $\mathcal{P}_t(k)$ se restringe a $k \ge 10^{-3}\,\mathrm{Mpc}^{-1}$ para evitar oscilaciones residuales de frontera inicial en modos con $k &lt; 10^{-3}\,\mathrm{Mpc}^{-1}$, logrando concordancia frente a 88 modos de referencia en Wolfram Mathematica con error medio $&lt; 0.8\%$ en $\mathcal{P}_s$ y $&lt; 0.008\%$ en $\mathcal{P}_t$.</li>
+        <li><strong>Cadenas MCMC reales (<code>GetDist</code>) y mapa FITS del CMB:</strong> los intervalos observacionales se contrastan directamente contra las cadenas oficiales de Planck PR3 (<code>Planck</code>: $n_s = 0.9659 \pm 0.0041$; <code>Planck+BK15</code>: $n_s = 0.9651 \pm 0.0041$; <code>Planck+BK15+BAO</code>: $n_s = 0.9668 \pm 0.0037$), y la visualización del CMB del Capítulo 0 proviene de los mapas públicos SMICA en formato FITS (<code>HEALPix</code>, <code>NSIDE=2048</code>).</li>
+      </ul>
+    </div>
+
     <div class="summary-callout">
       <div class="callout-label">Lectura Científica Honesta: Planck 2018 vs. Planck + BICEP/Keck</div>
       <p>
