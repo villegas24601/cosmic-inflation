@@ -716,14 +716,42 @@ mark.hl-slate {
 
 /* Ecuaciones: limpias por defecto; solo resaltadas las marcadas con .eq-highlight */
 .eq-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
   background: transparent;
   border: none;
   border-radius: 0;
   padding: 5px 8px;
   margin: 6px 0;
-  overflow-x: auto;
   break-inside: avoid;
   page-break-inside: avoid;
+}
+
+.eq-box > .eq-math {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.eq-box > .eq-num {
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  user-select: none;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.eq-box > .eq-num:hover {
+  color: var(--ink);
+  background: var(--hl-sage);
 }
 
 .eq-box.eq-highlight {
@@ -732,6 +760,87 @@ mark.hl-slate {
   border-radius: 0 5px 5px 0;
   padding: 10px 14px;
   margin: 10px 0;
+}
+
+@keyframes eqFlash {
+  0%   { box-shadow: 0 0 0 3px var(--pen-sage); background: var(--hl-sage); }
+  70%  { box-shadow: 0 0 0 3px var(--pen-sage); background: var(--hl-sage); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.eq-box.eq-flash {
+  animation: eqFlash 1.6s ease-out;
+}
+
+/* Referencias cruzadas a ecuaciones y popover estilo lector PDF (Evince) */
+a.eq-ref {
+  color: var(--pen-sage);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px dotted var(--pen-sage);
+  padding: 0 2px;
+  border-radius: 3px;
+  transition: background 0.15s ease, color 0.15s ease;
+  cursor: pointer;
+}
+
+a.eq-ref:hover,
+a.eq-ref:focus-visible {
+  background: var(--hl-sage);
+  color: var(--ink);
+  outline: none;
+}
+
+#eq-preview-popover {
+  position: fixed;
+  z-index: 9999;
+  max-width: min(640px, calc(100vw - 24px));
+  min-width: 240px;
+  background: var(--paper-sheet);
+  color: var(--ink);
+  border: 1.5px solid var(--pen-sage);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.10);
+  padding: 10px 14px 12px;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(4px) scale(0.985);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  display: none;
+}
+
+#eq-preview-popover.visible {
+  display: block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.eq-pop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--rule-line);
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+}
+
+.eq-pop-title {
+  font-weight: 700;
+  color: var(--pen-sage);
+}
+
+.eq-pop-hint {
+  opacity: 0.85;
+}
+
+.eq-pop-body {
+  overflow-x: auto;
+  font-size: 0.96rem;
+  padding: 2px 0;
 }
 
 /* Derivaciones paso a paso (Seafoam) */
@@ -1228,6 +1337,9 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
     break-inside: avoid;
     page-break-inside: avoid;
   }
+  #eq-preview-popover {
+    display: none !important;
+  }
 }
 
   </style>
@@ -1422,27 +1534,31 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
         <div>
           <strong>(i)</strong> Calcular los parámetros slow-roll de potencial:
-          <div class="eq-box eq-highlight" style="margin:5px 0 0;">
-            $$\epsilon = \frac{M_{\mathrm{P}}^2}{2}\left(\frac{dV/d\phi}{V}\right)^2\,, \qquad \eta = M_{\mathrm{P}}^2\frac{d^2V/d\phi^2}{V}\,.$$
-          </div>
+          <div class="eq-box eq-highlight" id="eq-0-1" data-eq-num="0.1" style="margin:5px 0 0;">
+        <div class="eq-math">$$\epsilon = \frac{M_{\mathrm{P}}^2}{2}\left(\frac{dV/d\phi}{V}\right)^2\,, \qquad \eta = M_{\mathrm{P}}^2\frac{d^2V/d\phi^2}{V}\,.$$</div>
+        <a class="eq-num" href="#eq-0-1" title="Ecuación (0.1)">(0.1)</a>
+      </div>
         </div>
         <div>
           <strong>(ii)</strong> Hallar el fin de la inflación:
-          <div class="eq-box eq-highlight" style="margin:5px 0 0;">
-            $$\epsilon(\phi_{\mathrm{end}}) \approx 1\,.$$
-          </div>
+          <div class="eq-box eq-highlight" id="eq-0-2" data-eq-num="0.2" style="margin:5px 0 0;">
+        <div class="eq-math">$$\epsilon(\phi_{\mathrm{end}}) \approx 1\,.$$</div>
+        <a class="eq-num" href="#eq-0-2" title="Ecuación (0.2)">(0.2)</a>
+      </div>
         </div>
         <div>
           <strong>(iii)</strong> Hallar el punto de cruce de horizonte $N = 60$ (escala CMB):
-          <div class="eq-box eq-highlight" style="margin:5px 0 0;">
-            $$N = \int H\,dt\,, \qquad H^2 \approx \frac{V}{3M_{\mathrm{P}}^2}\,.$$
-          </div>
+          <div class="eq-box eq-highlight" id="eq-0-3" data-eq-num="0.3" style="margin:5px 0 0;">
+        <div class="eq-math">$$N = \int H\,dt\,, \qquad H^2 \approx \frac{V}{3M_{\mathrm{P}}^2}\,.$$</div>
+        <a class="eq-num" href="#eq-0-3" title="Ecuación (0.3)">(0.3)</a>
+      </div>
         </div>
         <div>
           <strong>(iv)</strong> Evaluar observables en el cruce de horizonte ($\phi = \phi_*$):
-          <div class="eq-box eq-highlight" style="margin:5px 0 0;">
-            $$\mathcal{P}_s = \frac{V}{24\pi^2 M_{\mathrm{P}}^4 \epsilon}\,, \quad n_s = 1 - 6\epsilon + 2\eta\,, \quad r = 16\epsilon\,.$$
-          </div>
+          <div class="eq-box eq-highlight" id="eq-0-4" data-eq-num="0.4" style="margin:5px 0 0;">
+        <div class="eq-math">$$\mathcal{P}_s = \frac{V}{24\pi^2 M_{\mathrm{P}}^4 \epsilon}\,, \quad n_s = 1 - 6\epsilon + 2\eta\,, \quad r = 16\epsilon\,.$$</div>
+        <a class="eq-num" href="#eq-0-4" title="Ecuación (0.4)">(0.4)</a>
+      </div>
         </div>
       </div>
     </div>
@@ -1571,14 +1687,17 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Definición y Ecuaciones de Friedmann ($k=0$)</div>
-      <div class="eq-box eq-highlight">
-        $$\frac{d}{dt}(aH)^{-1} \lt 0\,, \qquad H \equiv \frac{\dot{a}}{a}\,, \qquad w \equiv \frac{p}{\rho}\,, \qquad k = 0\,.$$
+      <div class="eq-box eq-highlight" id="eq-1-1" data-eq-num="1.1">
+        <div class="eq-math">$$\frac{d}{dt}(aH)^{-1} \lt 0\,, \qquad H \equiv \frac{\dot{a}}{a}\,, \qquad w \equiv \frac{p}{\rho}\,, \qquad k = 0\,.$$</div>
+        <a class="eq-num" href="#eq-1-1" title="Ecuación (1.1)">(1.1)</a>
       </div>
-      <div class="eq-box">
-        $$\dot{H} + H^2 = \frac{\ddot{a}}{a} = -\frac{1}{6M_{\mathrm{P}}^2}\rho(1 + 3w)\,, \qquad H^2 = \left(\frac{\dot{a}}{a}\right)^2 = \frac{1}{3M_{\mathrm{P}}^2}\rho\,.$$
+      <div class="eq-box" id="eq-1-2" data-eq-num="1.2">
+        <div class="eq-math">$$\dot{H} + H^2 = \frac{\ddot{a}}{a} = -\frac{1}{6M_{\mathrm{P}}^2}\rho(1 + 3w)\,, \qquad H^2 = \left(\frac{\dot{a}}{a}\right)^2 = \frac{1}{3M_{\mathrm{P}}^2}\rho\,.$$</div>
+        <a class="eq-num" href="#eq-1-2" title="Ecuación (1.2)">(1.2)</a>
       </div>
-      <div class="eq-box">
-        $$\frac{d}{dt}(aH)^{-1} = -\frac{\ddot{a}}{\dot{a}^2} \implies \ddot{a} \gt 0 \iff \frac{d}{dt}(aH)^{-1} \lt 0 \iff w \lt -\frac{1}{3}\,.$$
+      <div class="eq-box" id="eq-1-3" data-eq-num="1.3">
+        <div class="eq-math">$$\frac{d}{dt}(aH)^{-1} = -\frac{\ddot{a}}{\dot{a}^2} \implies \ddot{a} \gt 0 \iff \frac{d}{dt}(aH)^{-1} \lt 0 \iff w \lt -\frac{1}{3}\,.$$</div>
+        <a class="eq-num" href="#eq-1-3" title="Ecuación (1.3)">(1.3)</a>
       </div>
     </div>
 
@@ -1698,15 +1817,18 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Definiciones y Condiciones Slow-Roll (Frames 3 &amp; 4)</div>
-      <div class="eq-box eq-highlight">
-        $$\epsilon_H \equiv -\frac{\dot{H}}{H^2}\,, \qquad
-        \dot{H} + H^2 = \frac{\ddot{a}}{a} = H^2\left(1 + \frac{\dot{H}}{H^2}\right) = H^2(1 - \epsilon_H)\,.$$
+      <div class="eq-box eq-highlight" id="eq-1-4" data-eq-num="1.4">
+        <div class="eq-math">$$\epsilon_H \equiv -\frac{\dot{H}}{H^2}\,, \qquad
+        \dot{H} + H^2 = \frac{\ddot{a}}{a} = H^2\left(1 + \frac{\dot{H}}{H^2}\right) = H^2(1 - \epsilon_H)\,.$$</div>
+        <a class="eq-num" href="#eq-1-4" title="Ecuación (1.4)">(1.4)</a>
       </div>
-      <div class="eq-box">
-        $$\ddot{a} \gt 0 \iff \epsilon_H \lt 1\,, \qquad \text{Fin de inflación: } \epsilon_H = 1\,.$$
+      <div class="eq-box" id="eq-1-5" data-eq-num="1.5">
+        <div class="eq-math">$$\ddot{a} \gt 0 \iff \epsilon_H \lt 1\,, \qquad \text{Fin de inflación: } \epsilon_H = 1\,.$$</div>
+        <a class="eq-num" href="#eq-1-5" title="Ecuación (1.5)">(1.5)</a>
       </div>
-      <div class="eq-box eq-highlight">
-        $$\eta_H \equiv \frac{\dot{\epsilon}_H}{H\epsilon_H}\,, \qquad \text{Condición slow-roll: } \{\epsilon_H,\, |\eta_H|\} \lt 1\,.$$
+      <div class="eq-box eq-highlight" id="eq-1-6" data-eq-num="1.6">
+        <div class="eq-math">$$\eta_H \equiv \frac{\dot{\epsilon}_H}{H\epsilon_H}\,, \qquad \text{Condición slow-roll: } \{\epsilon_H,\, |\eta_H|\} \lt 1\,.$$</div>
+        <a class="eq-num" href="#eq-1-6" title="Ecuación (1.6)">(1.6)</a>
       </div>
     </div>
 
@@ -1730,7 +1852,7 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
       <p><strong>P1: ¿En qué se diferencia el radio de Hubble $(aH)^{-1}$ del horizonte de partículas?</strong><br>
       <em>Respuesta:</em> El horizonte de partículas <mark class="hl-slate">$\chi_p(t) = \int_0^t \frac{dt'}{a(t')} = \int_0^a \frac{d\ln a'}{a'H(a')}$ es una integral acumulada sobre toda la historia pasada, mientras que $(aH)^{-1}$ es la escala causal <em>instantánea</em></mark>. Precisamente porque $\chi_p$ integra $(aH)^{-1}$ en $\ln a$, cuando $(aH)^{-1}$ decrece hacia el futuro durante inflación, la integral está dominada por el límite inferior (pasado remoto) y $\chi_p$ diverge o se vuelve muchísimo mayor que el horizonte comóvil actual, conectando causalmente todo el cielo del CMB.</p>
       <p><strong>P2: ¿La condición $\epsilon_H \lt 1$ basta por sí sola para tener inflación viable?</strong><br>
-      <em>Respuesta:</em> No. $\epsilon_H \lt 1$ solo garantiza aceleración instantánea ($\ddot{a} \gt 0$). Para resolver los problemas del horizonte y la planitud <mark class="hl-slate">necesitamos $N \gtrsim 50\text{--}60$ $e$-folds, lo cual requiere que $\epsilon_H$ se mantenga pequeño durante suficiente tiempo: esa es la razón física de imponer $|\eta_H| \lt 1$</mark>.</p>
+      <em>Respuesta:</em> No. $\epsilon_H \lt 1$ (<a class="eq-ref" href="#eq-1-5">Ec. (1.5)</a>) solo garantiza aceleración instantánea ($\ddot{a} \gt 0$). Para resolver los problemas del horizonte y la planitud <mark class="hl-slate">necesitamos $N \gtrsim 50\text{--}60$ $e$-folds, lo cual requiere que $\epsilon_H$ se mantenga pequeño durante suficiente tiempo: esa es la razón física de imponer $|\eta_H| \lt 1$</mark> (<a class="eq-ref" href="#eq-1-6">Ec. (1.6)</a>).</p>
     </div>
   </div>
           
@@ -1760,13 +1882,15 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
     <div class="pillar pillar-formal">
       <div class="pillar-title">Acción Mínimamente Acoplada y Ecuación de Movimiento (Frame 5)</div>
       <p>La acción total es $S = S_{\mathrm{EH}} + S_\phi$, con masa de Planck reducida $M_{\mathrm{P}} \equiv (8\pi G)^{-1/2} \approx 2.435\times 10^{18}\,\mathrm{GeV}$ y signatura $(-,+,+,+)$:</p>
-      <div class="eq-box eq-highlight">
-        $$S_{\mathrm{EH}} = \frac{M_{\mathrm{P}}^2}{2}\int d^4x\,\sqrt{-g}\,R\,, \qquad
-        S_\phi = \int d^4x\,\sqrt{-g}\left[-\frac{1}{2}g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi - V(\phi)\right]\,.$$
+      <div class="eq-box eq-highlight" id="eq-1-7" data-eq-num="1.7">
+        <div class="eq-math">$$S_{\mathrm{EH}} = \frac{M_{\mathrm{P}}^2}{2}\int d^4x\,\sqrt{-g}\,R\,, \qquad
+        S_\phi = \int d^4x\,\sqrt{-g}\left[-\frac{1}{2}g^{\mu\nu}\partial_\mu\phi\,\partial_\nu\phi - V(\phi)\right]\,.$$</div>
+        <a class="eq-num" href="#eq-1-7" title="Ecuación (1.7)">(1.7)</a>
       </div>
       <p>Variando la acción respecto a $\phi$, $\delta S / \delta\phi = 0$, se obtiene la ecuación covariante:</p>
-      <div class="eq-box">
-        $$\Box\phi - V'(\phi) = 0\,, \qquad \text{donde } \Box \equiv g^{\mu\nu}\nabla_\mu\nabla_\nu\,,\quad V'(\phi) \equiv \frac{dV}{d\phi}\,.$$
+      <div class="eq-box" id="eq-1-8" data-eq-num="1.8">
+        <div class="eq-math">$$\Box\phi - V'(\phi) = 0\,, \qquad \text{donde } \Box \equiv g^{\mu\nu}\nabla_\mu\nabla_\nu\,,\quad V'(\phi) \equiv \frac{dV}{d\phi}\,.$$</div>
+        <a class="eq-num" href="#eq-1-8" title="Ecuación (1.8)">(1.8)</a>
       </div>
     </div>
 
@@ -1841,12 +1965,14 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Descomposición y Klein–Gordon en FLRW Plano (Frames 6 &amp; 7)</div>
-      <div class="eq-box eq-highlight">
-        $$\phi(t,\mathbf{x}) = \varphi(t) + \delta\phi(t,\mathbf{x})\,, \qquad (x) \equiv (t,\mathbf{x})\,.$$
+      <div class="eq-box eq-highlight" id="eq-2-1" data-eq-num="2.1">
+        <div class="eq-math">$$\phi(t,\mathbf{x}) = \varphi(t) + \delta\phi(t,\mathbf{x})\,, \qquad (x) \equiv (t,\mathbf{x})\,.$$</div>
+        <a class="eq-num" href="#eq-2-1" title="Ecuación (2.1)">(2.1)</a>
       </div>
       <p>Para el campo homogéneo de fondo $\varphi(t)$ en la métrica FLRW $ds^2 = -dt^2 + a^2(t)\delta_{ij}dx^i dx^j$, la EOM se reduce a:</p>
-      <div class="eq-box">
-        $$\ddot{\varphi} + 3H\dot{\varphi} + V'(\varphi) = 0\,.$$
+      <div class="eq-box" id="eq-2-2" data-eq-num="2.2">
+        <div class="eq-math">$$\ddot{\varphi} + 3H\dot{\varphi} + V'(\varphi) = 0\,.$$</div>
+        <a class="eq-num" href="#eq-2-2" title="Ecuación (2.2)">(2.2)</a>
       </div>
     </div>
 
@@ -1892,15 +2018,18 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Derivación de $T_{\mu\nu}$, $\rho$, $p$ y $w \lt -1/3$ (Frames 8 &amp; 9)</div>
-      <div class="eq-box eq-highlight">
-        $$T_{\mu\nu} = -\frac{2}{\sqrt{-g}}\frac{\delta S_\phi}{\delta g^{\mu\nu}} = \partial_\mu\phi\,\partial_\nu\phi - g_{\mu\nu}\left[\frac{1}{2}g^{\alpha\beta}\partial_\alpha\phi\,\partial_\beta\phi + V(\phi)\right]\,.$$
+      <div class="eq-box eq-highlight" id="eq-2-3" data-eq-num="2.3">
+        <div class="eq-math">$$T_{\mu\nu} = -\frac{2}{\sqrt{-g}}\frac{\delta S_\phi}{\delta g^{\mu\nu}} = \partial_\mu\phi\,\partial_\nu\phi - g_{\mu\nu}\left[\frac{1}{2}g^{\alpha\beta}\partial_\alpha\phi\,\partial_\beta\phi + V(\phi)\right]\,.$$</div>
+        <a class="eq-num" href="#eq-2-3" title="Ecuación (2.3)">(2.3)</a>
       </div>
-      <div class="eq-box">
-        $$\rho = T^0{}_0 = \frac{1}{2}\dot{\varphi}^2 + V(\varphi)\,, \qquad
-        p\,\delta^i{}_j = T^i{}_j \implies p = \frac{1}{2}\dot{\varphi}^2 - V(\varphi)\,.$$
+      <div class="eq-box" id="eq-2-4" data-eq-num="2.4">
+        <div class="eq-math">$$\rho = T^0{}_0 = \frac{1}{2}\dot{\varphi}^2 + V(\varphi)\,, \qquad
+        p\,\delta^i{}_j = T^i{}_j \implies p = \frac{1}{2}\dot{\varphi}^2 - V(\varphi)\,.$$</div>
+        <a class="eq-num" href="#eq-2-4" title="Ecuación (2.4)">(2.4)</a>
       </div>
-      <div class="eq-box">
-        $$w \equiv \frac{p}{\rho} = \frac{\frac{1}{2}\dot{\varphi}^2 - V(\varphi)}{\frac{1}{2}\dot{\varphi}^2 + V(\varphi)} \lt -\frac{1}{3} \iff \dot{\varphi}^2 \lt V(\varphi)\,, \qquad (\text{slow-roll: } \dot{\varphi}^2 \ll V(\varphi))\,.$$
+      <div class="eq-box" id="eq-2-5" data-eq-num="2.5">
+        <div class="eq-math">$$w \equiv \frac{p}{\rho} = \frac{\frac{1}{2}\dot{\varphi}^2 - V(\varphi)}{\frac{1}{2}\dot{\varphi}^2 + V(\varphi)} \lt -\frac{1}{3} \iff \dot{\varphi}^2 \lt V(\varphi)\,, \qquad (\text{slow-roll: } \dot{\varphi}^2 \ll V(\varphi))\,.$$</div>
+        <a class="eq-num" href="#eq-2-5" title="Ecuación (2.5)">(2.5)</a>
       </div>
     </div>
 
@@ -1951,14 +2080,16 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Sistema de Fondo y Derivación de $\dot{H}$ (Frame 10)</div>
-      <div class="eq-box eq-highlight">
-        $$H^2 = \frac{1}{3M_{\mathrm{P}}^2}\left(\frac{1}{2}\dot{\varphi}^2 + V(\varphi)\right)\,, \qquad
-        \dot{H} + H^2 = -\frac{1}{3M_{\mathrm{P}}^2}\left(\dot{\varphi}^2 - V(\varphi)\right)\,.$$
+      <div class="eq-box eq-highlight" id="eq-2-6" data-eq-num="2.6">
+        <div class="eq-math">$$H^2 = \frac{1}{3M_{\mathrm{P}}^2}\left(\frac{1}{2}\dot{\varphi}^2 + V(\varphi)\right)\,, \qquad
+        \dot{H} + H^2 = -\frac{1}{3M_{\mathrm{P}}^2}\left(\dot{\varphi}^2 - V(\varphi)\right)\,.$$</div>
+        <a class="eq-num" href="#eq-2-6" title="Ecuación (2.6)">(2.6)</a>
       </div>
-      <div class="eq-box">
-        $$\dot{H} = -\frac{1}{2M_{\mathrm{P}}^2}\dot{\varphi}^2\,.$$
+      <div class="eq-box" id="eq-2-7" data-eq-num="2.7">
+        <div class="eq-math">$$\dot{H} = -\frac{1}{2M_{\mathrm{P}}^2}\dot{\varphi}^2\,.$$</div>
+        <a class="eq-num" href="#eq-2-7" title="Ecuación (2.7)">(2.7)</a>
       </div>
-      <p><em>Observación clave:</em> La ecuación de movimiento del inflatón $\ddot{\varphi} + 3H\dot{\varphi} + V'(\varphi) = 0$ <mark class="hl-blush"><strong>no es independiente</strong> de las dos ecuaciones de Friedmann</mark>.</p>
+      <p><em>Observación clave:</em> La ecuación de movimiento del inflatón $\ddot{\varphi} + 3H\dot{\varphi} + V'(\varphi) = 0$ (<a class="eq-ref" href="#eq-2-2">Ec. (2.2)</a>) <mark class="hl-blush"><strong>no es independiente</strong> de las dos ecuaciones de Friedmann</mark> (<a class="eq-ref" href="#eq-2-6">Ec. (2.6)</a> y <a class="eq-ref" href="#eq-2-7">Ec. (2.7)</a>).</p>
     </div>
 
     <details class="derivation">
@@ -2007,18 +2138,22 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Cadena Lógica Slow-Roll (Frames 11 – 13)</div>
-      <div class="eq-box">
-        $$\epsilon_H = -\frac{\dot{H}}{H^2} = \frac{\dot{\varphi}^2}{2M_{\mathrm{P}}^2 H^2} \lt 1 \iff \frac{1}{2}\dot{\varphi}^2 \lt V \quad\Longrightarrow\quad H^2 \approx \frac{V}{3M_{\mathrm{P}}^2}\,.$$
+      <div class="eq-box" id="eq-2-8" data-eq-num="2.8">
+        <div class="eq-math">$$\epsilon_H = -\frac{\dot{H}}{H^2} = \frac{\dot{\varphi}^2}{2M_{\mathrm{P}}^2 H^2} \lt 1 \iff \frac{1}{2}\dot{\varphi}^2 \lt V \quad\Longrightarrow\quad H^2 \approx \frac{V}{3M_{\mathrm{P}}^2}\,.$$</div>
+        <a class="eq-num" href="#eq-2-8" title="Ecuación (2.8)">(2.8)</a>
       </div>
-      <div class="eq-box">
-        $$\eta_H = \frac{\dot{\epsilon}_H}{H\epsilon_H} = \frac{2\ddot{\varphi}}{H\dot{\varphi}} + 2\epsilon_H = 2\epsilon_H - 2\delta_H\,, \qquad \text{donde } \delta_H \equiv -\frac{\ddot{\varphi}}{H\dot{\varphi}}\,.$$
+      <div class="eq-box" id="eq-2-9" data-eq-num="2.9">
+        <div class="eq-math">$$\eta_H = \frac{\dot{\epsilon}_H}{H\epsilon_H} = \frac{2\ddot{\varphi}}{H\dot{\varphi}} + 2\epsilon_H = 2\epsilon_H - 2\delta_H\,, \qquad \text{donde } \delta_H \equiv -\frac{\ddot{\varphi}}{H\dot{\varphi}}\,.$$</div>
+        <a class="eq-num" href="#eq-2-9" title="Ecuación (2.9)">(2.9)</a>
       </div>
-      <div class="eq-box">
-        $$|\eta_H| \ll 1\,,\;\epsilon_H \ll 1 \implies |\delta_H| \ll 1 \implies |\ddot{\varphi}| \ll |H\dot{\varphi}| \implies 3H\dot{\varphi} \approx -V'\,.$$
+      <div class="eq-box" id="eq-2-10" data-eq-num="2.10">
+        <div class="eq-math">$$|\eta_H| \ll 1\,,\;\epsilon_H \ll 1 \implies |\delta_H| \ll 1 \implies |\ddot{\varphi}| \ll |H\dot{\varphi}| \implies 3H\dot{\varphi} \approx -V'\,.$$</div>
+        <a class="eq-num" href="#eq-2-10" title="Ecuación (2.10)">(2.10)</a>
       </div>
-      <div class="eq-box eq-highlight">
-        $$\epsilon_H \approx \epsilon_V \equiv \frac{M_{\mathrm{P}}^2}{2}\left(\frac{V'}{V}\right)^2\,, \qquad
-        \delta_H + \epsilon_H \approx \eta_V \equiv M_{\mathrm{P}}^2 \frac{V''}{V}\,.$$
+      <div class="eq-box eq-highlight" id="eq-2-11" data-eq-num="2.11">
+        <div class="eq-math">$$\epsilon_H \approx \epsilon_V \equiv \frac{M_{\mathrm{P}}^2}{2}\left(\frac{V'}{V}\right)^2\,, \qquad
+        \delta_H + \epsilon_H \approx \eta_V \equiv M_{\mathrm{P}}^2 \frac{V''}{V}\,.$$</div>
+        <a class="eq-num" href="#eq-2-11" title="Ecuación (2.11)">(2.11)</a>
       </div>
     </div>
 
@@ -2150,11 +2285,13 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Descomposición Lineal, SVT y Helmholtz (Frames 14 – 17)</div>
-      <div class="eq-box">
-        $$\phi(x) = \varphi(t) + \delta\phi(x)\,, \qquad g_{\mu\nu}(x) = g_{\mu\nu}^{(0)}(t) + \delta g_{\mu\nu}(x)\,.$$
+      <div class="eq-box" id="eq-3-1" data-eq-num="3.1">
+        <div class="eq-math">$$\phi(x) = \varphi(t) + \delta\phi(x)\,, \qquad g_{\mu\nu}(x) = g_{\mu\nu}^{(0)}(t) + \delta g_{\mu\nu}(x)\,.$$</div>
+        <a class="eq-num" href="#eq-3-1" title="Ecuación (3.1)">(3.1)</a>
       </div>
-      <div class="eq-box eq-highlight">
-        $$ds^2 = -(1 + 2A)\,dt^2 + 2a\mathcal{B}_i\,dt\,dx^i + a^2\left[(1 - 2\psi)\delta_{ij} + 2\mathcal{E}_{ij}\right]dx^i dx^j\,.$$
+      <div class="eq-box eq-highlight" id="eq-3-2" data-eq-num="3.2">
+        <div class="eq-math">$$ds^2 = -(1 + 2A)\,dt^2 + 2a\mathcal{B}_i\,dt\,dx^i + a^2\left[(1 - 2\psi)\delta_{ij} + 2\mathcal{E}_{ij}\right]dx^i dx^j\,.$$</div>
+        <a class="eq-num" href="#eq-3-2" title="Ecuación (3.2)">(3.2)</a>
       </div>
       <ul>
         <li><strong>$16 \to 10$ grados de libertad (Frame 15):</strong> una matriz $4\times 4$ tiene $16$ componentes, pero $g_{\mu\nu} = g_{\nu\mu}$ reduce a $10$:
@@ -2163,8 +2300,9 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
           $$\mathcal{B}_i = B_{,i} + S_i\,, \qquad \mathcal{E}_{ij} = E_{,ij} + \frac{1}{2}\left(F_{i,j} + F_{j,i}\right) + h_{ij}\,,$$
           con ${}_{,i} \equiv \partial_i$, vectores transversos $S^i{}_{,i} = 0 = F^i{}_{,i}$ y tensor transverso-sin-traza $h^i{}_i = 0 = h^i{}_{j,i}$.</li>
       </ul>
-      <div class="eq-box">
-        $$ds^2 = -(1 + 2A)\,dt^2 + 2a(B_{,i} + S_i)\,dt\,dx^i + a^2\left[(1 - 2\psi)\delta_{ij} + 2E_{,ij} + F_{i,j} + F_{j,i} + 2h_{ij}\right]dx^i dx^j\,.$$
+      <div class="eq-box" id="eq-3-3" data-eq-num="3.3">
+        <div class="eq-math">$$ds^2 = -(1 + 2A)\,dt^2 + 2a(B_{,i} + S_i)\,dt\,dx^i + a^2\left[(1 - 2\psi)\delta_{ij} + 2E_{,ij} + F_{i,j} + F_{j,i} + 2h_{ij}\right]dx^i dx^j\,.$$</div>
+        <a class="eq-num" href="#eq-3-3" title="Ecuación (3.3)">(3.3)</a>
       </div>
       <p style="margin-bottom:0;">
         Conteo final de los $10$ g.d.l. métricos (<strong>Frame 17</strong>): <mark class="hl-blush"><strong>$4$ escalares</strong> ($A, B, \psi, E$) $+$ <strong>$4$ vectoriales</strong> ($S_i, F_i$: $2+2$) $+$ <strong>$2$ tensoriales</strong> ($h_{ij}$)</mark>.
@@ -2214,13 +2352,14 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Perturbación Lineal de $T_{\mu\nu}$ y $T^\mu{}_\nu$ (Frames 18 – 19)</div>
-      <div class="eq-box eq-highlight">
-        $$\begin{aligned}
+      <div class="eq-box eq-highlight" id="eq-3-4" data-eq-num="3.4">
+        <div class="eq-math">$$\begin{aligned}
           \delta T_{\mu\nu} &= \partial_\mu\delta\phi\,\partial_\nu\varphi + \partial_\mu\varphi\,\partial_\nu\delta\phi
           - \delta g_{\mu\nu}\left(\frac{1}{2}g^{(0)\alpha\beta}\partial_\alpha\varphi\,\partial_\beta\varphi + V\right) \\
           &\quad - g_{\mu\nu}^{(0)}\left[\frac{1}{2}\delta g^{\alpha\beta}\partial_\alpha\varphi\,\partial_\beta\varphi
           + \frac{1}{2}g^{(0)\alpha\beta}\left(\partial_\alpha\delta\phi\,\partial_\beta\varphi + \partial_\alpha\varphi\,\partial_\beta\delta\phi\right) + V'\delta\phi\right]\,.
-        \end{aligned}$$
+        \end{aligned}$$</div>
+        <a class="eq-num" href="#eq-3-4" title="Ecuación (3.4)">(3.4)</a>
       </div>
       <p style="margin-bottom:0;">
         Al subir un índice para formar $\delta T^\mu{}_\nu$, se comprueba que <mark class="hl-blush"><strong>la perturbación de materia solo posee componente escalar</strong>; por tanto, las perturbaciones vectoriales y tensoriales de la métrica carecen de fuente</mark> ($\delta T^\mu{}_\nu|_{\mathrm{vec}} = 0$, $\delta T^\mu{}_\nu|_{\mathrm{tens}} = 0$).
@@ -2274,19 +2413,22 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
     <div class="pillar pillar-formal">
       <div class="pillar-title">Ecuaciones Vectoriales y Tensoriales (Frames 20 – 22)</div>
       <p><strong>1. Perturbación Vectorial (Frame 20):</strong> La parte vectorial de la componente espacial sin traza de $\delta G^i{}_j = 0$ da:</p>
-      <div class="eq-box">
-        $$\frac{d}{dt}\left[S_i - (\dot{F}_i - HF_i)\right] + 2H\left[S_i - (\dot{F}_i - HF_i)\right] = 0
-        \iff \dot{\mathcal{V}}_i + 2H\mathcal{V}_i = 0 \iff \mathcal{V}_i \propto a^{-2}\,.$$
+      <div class="eq-box" id="eq-3-5" data-eq-num="3.5">
+        <div class="eq-math">$$\frac{d}{dt}\left[S_i - (\dot{F}_i - HF_i)\right] + 2H\left[S_i - (\dot{F}_i - HF_i)\right] = 0
+        \iff \dot{\mathcal{V}}_i + 2H\mathcal{V}_i = 0 \iff \mathcal{V}_i \propto a^{-2}\,.$$</div>
+        <a class="eq-num" href="#eq-3-5" title="Ecuación (3.5)">(3.5)</a>
       </div>
       <p>Durante inflación ($a \propto e^{Ht}$), <mark class="hl-blush">los modos vectoriales decaen exponencialmente ($a^{-2} \propto e^{-2Ht}$) y son irrelevantes</mark>.</p>
 
       <p><strong>2. Perturbación Tensorial (Frames 21 – 22):</strong> La parte tensorial transversa-sin-traza da una ecuación de onda:</p>
-      <div class="eq-box eq-highlight">
-        $$\ddot{h}_{ij} + 3H\dot{h}_{ij} - \nabla^2 h_{ij} = 0 \quad \xrightarrow{\;\text{Fourier}\;} \quad \ddot{h}_{ij}(k) + 3H\dot{h}_{ij}(k) + k^2 h_{ij}(k) = 0\,.$$
+      <div class="eq-box eq-highlight" id="eq-3-6" data-eq-num="3.6">
+        <div class="eq-math">$$\ddot{h}_{ij} + 3H\dot{h}_{ij} - \nabla^2 h_{ij} = 0 \quad \xrightarrow{\;\text{Fourier}\;} \quad \ddot{h}_{ij}(k) + 3H\dot{h}_{ij}(k) + k^2 h_{ij}(k) = 0\,.$$</div>
+        <a class="eq-num" href="#eq-3-6" title="Ecuación (3.6)">(3.6)</a>
       </div>
       <p>En el límite superhorizonte ($k \ll aH$ en $k$ comóvil, o $k_{\mathrm{phys}} \ll H$), queda $\ddot{h}_{ij}(k) + 3H\dot{h}_{ij}(k) \approx 0$, con dos soluciones:</p>
-      <div class="eq-box">
-        $$\dot{h}_{ij} = 0 \quad\text{y}\quad \dot{h}_{ij} \propto a^{-3} \iff h_{ij} \sim \begin{cases} \text{constante} \\ \int e^{-3Ht}\,dt \to \text{modo decreciente exponencial} \end{cases}$$
+      <div class="eq-box" id="eq-3-7" data-eq-num="3.7">
+        <div class="eq-math">$$\dot{h}_{ij} = 0 \quad\text{y}\quad \dot{h}_{ij} \propto a^{-3} \iff h_{ij} \sim \begin{cases} \text{constante} \\ \int e^{-3Ht}\,dt \to \text{modo decreciente exponencial} \end{cases}$$</div>
+        <a class="eq-num" href="#eq-3-7" title="Ecuación (3.7)">(3.7)</a>
       </div>
     </div>
 
@@ -2334,13 +2476,14 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
     <div class="pillar pillar-formal">
       <div class="pillar-title">Componentes $00$, $0i$, Traza $ij$ y Sin Traza $ij$ (Frame 23)</div>
       <p>De $\delta G^\mu{}_\nu = M_{\mathrm{P}}^{-2}\,\delta T^\mu{}_\nu$ en el sector escalar se obtienen cuatro ecuaciones acopladas para los $4+1$ variables $(A, B, \psi, E, \delta\phi)$:</p>
-      <div class="eq-box eq-highlight">
-        $$\begin{aligned}
+      <div class="eq-box eq-highlight" id="eq-3-8" data-eq-num="3.8">
+        <div class="eq-math">$$\begin{aligned}
           \textbf{(00)}\quad & 3H(\dot{\psi} + HA) - \frac{\nabla^2}{a^2}\big[\psi - HB + H(\dot{E} - 2HE)\big] = -\frac{\dot{\varphi}(\dot{\delta\phi} - \dot{\varphi}A) + V'\delta\phi}{2M_{\mathrm{P}}^2}\,, \\[6pt]
           \textbf{(0i)}\quad & \dot{\psi} + HA = \frac{1}{2M_{\mathrm{P}}^2}\dot{\varphi}\,\delta\phi\,, \\[6pt]
           \textbf{(traza } ij\textbf{)}\quad & \frac{d}{dt}(\dot{\psi} + HA) + 3H(\dot{\psi} + HA) + \dot{H}A = \frac{1}{2M_{\mathrm{P}}^2}\left[\dot{\varphi}(\dot{\delta\phi} - \dot{\varphi}A) - V'\delta\phi\right]\,, \\[6pt]
           \textbf{(sin traza } ij\textbf{)}\quad & (A - \psi) + \frac{d}{dt}\big[B - (\dot{E} - 2HE)\big] + H\big[B - (\dot{E} - 2HE)\big] = 0\,.
-        \end{aligned}$$
+        \end{aligned}$$</div>
+        <a class="eq-num" href="#eq-3-8" title="Ecuación (3.8)">(3.8)</a>
       </div>
       <p style="margin-bottom:0;">
         <em>Nota de convención en los Frames 23 y 31:</em> Observa que aquí $B$ y $E$ aparecen sin factores explícitos $a$ y $a^2$ respecto a la métrica del Frame 17 (es decir, <mark class="hl-blush">equivalen a las variables reescaladas $\tilde{B} \equiv aB$ y $\tilde{E} \equiv a^2 E$</mark>, para las cuales $\dot{\tilde{E}} - 2H\tilde{E} = a^2\dot{E}$ y $\frac{d}{dt}[a(B-a\dot{E})] + H[a(B-a\dot{E})] = a\frac{d}{dt}(B-a\dot{E}) + 2aH(B-a\dot{E})$). Al fijar un gauge inteligente en los Frames 29–31, el sistema se reduce drásticamente.
@@ -2374,20 +2517,23 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
     <div class="pillar pillar-formal">
       <div class="pillar-title">Transformación de Gauge y Tabla Completa (Frames 24 – 28)</div>
       <p>Bajo un difeomorfismo infinitesimal $x^\mu \to x^\mu + \xi^\mu$ (que fija $4$ grados de libertad, reduciendo $10 \to 6$ g.d.l. métricos físicos), cualquier cantidad tensorial $Q = Q^{(0)} + \delta Q$ transforma vía la derivada de Lie:</p>
-      <div class="eq-box">
-        $$\delta Q \to \delta Q + \mathcal{L}_\xi Q^{(0)}\,, \qquad \xi^i = \frac{1}{a}\delta^{ij}\xi_{,j} + \xi^{(\mathrm{tr})i}\,.$$
+      <div class="eq-box" id="eq-3-9" data-eq-num="3.9">
+        <div class="eq-math">$$\delta Q \to \delta Q + \mathcal{L}_\xi Q^{(0)}\,, \qquad \xi^i = \frac{1}{a}\delta^{ij}\xi_{,j} + \xi^{(\mathrm{tr})i}\,.$$</div>
+        <a class="eq-num" href="#eq-3-9" title="Ecuación (3.9)">(3.9)</a>
       </div>
-      <div class="eq-box eq-highlight">
-        $$\begin{aligned}
+      <div class="eq-box eq-highlight" id="eq-3-10" data-eq-num="3.10">
+        <div class="eq-math">$$\begin{aligned}
           A &\to A + \dot{\xi}^0\,, & B &\to B - \frac{1}{a}\left[\xi^0 - a(\dot{\xi} - H\xi)\right]\,, \\
           \psi &\to \psi - H\xi^0\,, & E &\to E + \frac{1}{a}\xi\,, \\
           S_i &\to S_i + a\dot{\xi}^{(\mathrm{tr})}_i\,, & F_i &\to F_i + a\xi^{(\mathrm{tr})}_i\,, \\
           h_{ij} &\to h_{ij}\,, & \delta\phi &\to \delta\phi + \dot{\varphi}\,\xi^0\,.
-        \end{aligned}$$
+        \end{aligned}$$</div>
+        <a class="eq-num" href="#eq-3-10" title="Ecuación (3.10)">(3.10)</a>
       </div>
       <p><strong>Resultado fundamental (Frame 28):</strong> <mark class="hl-blush">El tensor $h_{ij}$ es invariante de gauge por sí mismo</mark>, y en el sector escalar la combinación llamada <mark class="hl-blush"><strong>perturbación de curvatura comóvil</strong> es invariante de gauge</mark>:</p>
-      <div class="eq-box eq-highlight">
-        $$\mathcal{R}_c \equiv \psi + H\frac{\delta\phi}{\dot{\varphi}} \quad\Longrightarrow\quad \mathcal{R}_c \to \mathcal{R}_c\,.$$
+      <div class="eq-box eq-highlight" id="eq-3-11" data-eq-num="3.11">
+        <div class="eq-math">$$\mathcal{R}_c \equiv \psi + H\frac{\delta\phi}{\dot{\varphi}} \quad\Longrightarrow\quad \mathcal{R}_c \to \mathcal{R}_c\,.$$</div>
+        <a class="eq-num" href="#eq-3-11" title="Ecuación (3.11)">(3.11)</a>
       </div>
     </div>
 
@@ -2552,21 +2698,24 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
     <div class="pillar pillar-formal">
       <div class="pillar-title">Resolución en Gauge Comóvil ($\delta\phi = 0,\; E = 0$) y Acción Cuadrática (Frames 29 – 32)</div>
       <p>En este gauge $\mathcal{R}_c = \psi$, $\delta T^0{}_i = -\dot{\varphi}\,\partial_i\delta\phi = 0$, y las 4 ecuaciones escalares del Frame 23 se simplifican enormemente (<strong>Frame 31</strong>):</p>
-      <div class="eq-box">
-        $$\begin{aligned}
+      <div class="eq-box" id="eq-3-12" data-eq-num="3.12">
+        <div class="eq-math">$$\begin{aligned}
           \textbf{(i)}\quad & 3H(\dot{\mathcal{R}}_c + HA) - \frac{\nabla^2}{a^2}(\mathcal{R}_c - HB) = \frac{\dot{\varphi}^2 A}{2M_{\mathrm{P}}^2}\,, \\
           \textbf{(ii)}\quad & \dot{\mathcal{R}}_c + HA = 0 \quad\implies\quad A = -\frac{\dot{\mathcal{R}}_c}{H}\,, \\
           \textbf{(iii)}\quad & \frac{d}{dt}(\dot{\mathcal{R}}_c + HA) + 3H(\dot{\mathcal{R}}_c + HA) + \dot{H}A = -\frac{\dot{\varphi}^2 A}{2M_{\mathrm{P}}^2}\,, \\
           \textbf{(iv)}\quad & A - \mathcal{R}_c + \dot{B} + HB = 0\,.
-        \end{aligned}$$
+        \end{aligned}$$</div>
+        <a class="eq-num" href="#eq-3-12" title="Ecuación (3.12)">(3.12)</a>
       </div>
       <p>De <strong>(i)</strong> y <strong>(ii)</strong> se despeja $B$, <strong>(iii)</strong> se satisface idénticamente, y de <strong>(iv)</strong> resulta la EOM de $\mathcal{R}_c$:</p>
-      <div class="eq-box eq-highlight">
-        $$\frac{H^2}{a^3\dot{H}}\frac{d}{dt}\left(a^3\frac{\dot{H}}{H^2}\dot{\mathcal{R}}_c\right) - \frac{\nabla^2\mathcal{R}_c}{a^2} = 0\,.$$
+      <div class="eq-box eq-highlight" id="eq-3-13" data-eq-num="3.13">
+        <div class="eq-math">$$\frac{H^2}{a^3\dot{H}}\frac{d}{dt}\left(a^3\frac{\dot{H}}{H^2}\dot{\mathcal{R}}_c\right) - \frac{\nabla^2\mathcal{R}_c}{a^2} = 0\,.$$</div>
+        <a class="eq-num" href="#eq-3-13" title="Ecuación (3.13)">(3.13)</a>
       </div>
       <p>Equivalentemente, expandiendo $S = S_{\mathrm{EH}} + S_\phi$ a segundo orden (<strong>Frame 32</strong>):</p>
-      <div class="eq-box eq-highlight">
-        $$S_2^{(\mathrm{scalar})} = \int d^4x\,\frac{1}{2}a^3\frac{\dot{\varphi}^2}{H^2}\left[\dot{\mathcal{R}}_c^2 - \frac{1}{a^2}(\nabla\mathcal{R}_c)^2\right]\,.$$
+      <div class="eq-box eq-highlight" id="eq-3-14" data-eq-num="3.14">
+        <div class="eq-math">$$S_2^{(\mathrm{scalar})} = \int d^4x\,\frac{1}{2}a^3\frac{\dot{\varphi}^2}{H^2}\left[\dot{\mathcal{R}}_c^2 - \frac{1}{a^2}(\nabla\mathcal{R}_c)^2\right]\,.$$</div>
+        <a class="eq-num" href="#eq-3-14" title="Ecuación (3.14)">(3.14)</a>
       </div>
     </div>
 
@@ -2621,23 +2770,27 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Ecuación de Mukhanov–Sasaki y Fórmula Exacta de $z''/z$ (Frames 33 – 36)</div>
-      <div class="eq-box eq-highlight">
-        $$u \equiv z\mathcal{R}_c\,, \qquad z \equiv a\frac{\dot{\varphi}}{H}\,, \qquad d\tau \equiv \frac{dt}{a}\,, \qquad {}' \equiv \frac{d}{d\tau} = a\frac{d}{dt}\,.$$
+      <div class="eq-box eq-highlight" id="eq-3-15" data-eq-num="3.15">
+        <div class="eq-math">$$u \equiv z\mathcal{R}_c\,, \qquad z \equiv a\frac{\dot{\varphi}}{H}\,, \qquad d\tau \equiv \frac{dt}{a}\,, \qquad {}' \equiv \frac{d}{d\tau} = a\frac{d}{dt}\,.$$</div>
+        <a class="eq-num" href="#eq-3-15" title="Ecuación (3.15)">(3.15)</a>
       </div>
-      <div class="eq-box">
-        $$S_2^{(\mathrm{scalar})} = \frac{1}{2}\int d\tau\,d^3x\,\left[(u')^2 - \delta^{ij}\partial_i u\,\partial_j u + \frac{z''}{z}u^2\right]\,, \qquad
-        u''(\tau,\mathbf{k}) + \left(k^2 - \frac{z''}{z}\right)u(\tau,\mathbf{k}) = 0\,.$$
+      <div class="eq-box" id="eq-3-16" data-eq-num="3.16">
+        <div class="eq-math">$$S_2^{(\mathrm{scalar})} = \frac{1}{2}\int d\tau\,d^3x\,\left[(u')^2 - \delta^{ij}\partial_i u\,\partial_j u + \frac{z''}{z}u^2\right]\,, \qquad
+        u''(\tau,\mathbf{k}) + \left(k^2 - \frac{z''}{z}\right)u(\tau,\mathbf{k}) = 0\,.$$</div>
+        <a class="eq-num" href="#eq-3-16" title="Ecuación (3.16)">(3.16)</a>
       </div>
-      <div class="eq-box eq-highlight">
-        $$\frac{z''}{z} = (aH)^2 Z\,, \qquad Z \equiv 2\left(1 + \epsilon_H - 2\epsilon_H\delta_H + \epsilon_H^2 + \frac{1}{2}\xi_H^2 - \frac{3}{2}\delta_H + \frac{1}{2}\delta_H^2\right)\,,$$
+      <div class="eq-box eq-highlight" id="eq-3-17" data-eq-num="3.17">
+        <div class="eq-math">$$\frac{z''}{z} = (aH)^2 Z\,, \qquad Z \equiv 2\left(1 + \epsilon_H - 2\epsilon_H\delta_H + \epsilon_H^2 + \frac{1}{2}\xi_H^2 - \frac{3}{2}\delta_H + \frac{1}{2}\delta_H^2\right)\,,$$</div>
+        <a class="eq-num" href="#eq-3-17" title="Ecuación (3.17)">(3.17)</a>
       </div>
       <p style="font-size:0.9rem;">donde $\xi_H^2 \equiv 4M_{\mathrm{P}}^4 H_{,\phi} H_{,\phi\phi\phi}/H^2 = 3(\epsilon_H + \delta_H) - \delta_H^2 - V_{,\phi\phi}/H^2$, <mark class="hl-blush"><strong>sin ninguna aproximación slow-roll</strong></mark> (<strong>Frame 35</strong>).</p>
-      <div class="eq-box">
-        $$u''(\tau,\mathbf{k}) + (aH)^2\left[\left(\frac{k}{aH}\right)^2 - Z\right]u(\tau,\mathbf{k}) = 0\quad \Longrightarrow \quad
+      <div class="eq-box" id="eq-3-18" data-eq-num="3.18">
+        <div class="eq-math">$$u''(\tau,\mathbf{k}) + (aH)^2\left[\left(\frac{k}{aH}\right)^2 - Z\right]u(\tau,\mathbf{k}) = 0\quad \Longrightarrow \quad
         \begin{cases}
           \text{Subhorizonte } (k \gg aH): & u'' + k^2 u \approx 0 \implies u \sim e^{\pm ik\tau} \\
           \text{Superhorizonte } (k \ll aH): & u'' - \frac{z''}{z}u \approx 0 \implies u \sim z \iff \mathcal{R}_c \sim \text{cte.}
-        \end{cases}$$
+        \end{cases}$$</div>
+        <a class="eq-num" href="#eq-3-18" title="Ecuación (3.18)">(3.18)</a>
       </div>
     </div>
 
@@ -2731,14 +2884,17 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Acción de Campo Libre, Conmutadores y Expansión en Modos (Frames 37 – 39)</div>
-      <div class="eq-box eq-highlight">
-        $$S_2^{(\mathrm{scalar})} = \int d\tau\,d^3x\,\mathcal{L}_2 = \int d\tau\,d^3x\left(-\frac{1}{2}\eta^{\mu\nu}\partial_\mu u\,\partial_\nu u - \frac{1}{2}m^2 u^2\right)\,, \qquad m^2(\tau) \equiv -\frac{z''}{z}\,.$$
+      <div class="eq-box eq-highlight" id="eq-4-1" data-eq-num="4.1">
+        <div class="eq-math">$$S_2^{(\mathrm{scalar})} = \int d\tau\,d^3x\,\mathcal{L}_2 = \int d\tau\,d^3x\left(-\frac{1}{2}\eta^{\mu\nu}\partial_\mu u\,\partial_\nu u - \frac{1}{2}m^2 u^2\right)\,, \qquad m^2(\tau) \equiv -\frac{z''}{z}\,.$$</div>
+        <a class="eq-num" href="#eq-4-1" title="Ecuación (4.1)">(4.1)</a>
       </div>
-      <div class="eq-box">
-        $$\pi_u \equiv \frac{\partial\mathcal{L}_2}{\partial u'} = u'\,, \qquad \left[\hat{u}(\tau,\mathbf{x}),\, \hat{\pi}_u(\tau,\mathbf{y})\right] = i\delta(\mathbf{x}-\mathbf{y})\,, \qquad 0\;\text{en otro caso}.$$
+      <div class="eq-box" id="eq-4-2" data-eq-num="4.2">
+        <div class="eq-math">$$\pi_u \equiv \frac{\partial\mathcal{L}_2}{\partial u'} = u'\,, \qquad \left[\hat{u}(\tau,\mathbf{x}),\, \hat{\pi}_u(\tau,\mathbf{y})\right] = i\delta(\mathbf{x}-\mathbf{y})\,, \qquad 0\;\text{en otro caso}.$$</div>
+        <a class="eq-num" href="#eq-4-2" title="Ecuación (4.2)">(4.2)</a>
       </div>
-      <div class="eq-box eq-highlight">
-        $$\hat{u}(\tau,\mathbf{x}) = \int\frac{d^3k}{(2\pi)^3}e^{i\mathbf{k}\cdot\mathbf{x}}\hat{u}(\tau,\mathbf{k})\,, \qquad \hat{u}(\tau,\mathbf{k}) = a_{\mathbf{k}} u_k(\tau) + a_{-\mathbf{k}}^\dagger u_k^*(\tau)\,.$$
+      <div class="eq-box eq-highlight" id="eq-4-3" data-eq-num="4.3">
+        <div class="eq-math">$$\hat{u}(\tau,\mathbf{x}) = \int\frac{d^3k}{(2\pi)^3}e^{i\mathbf{k}\cdot\mathbf{x}}\hat{u}(\tau,\mathbf{k})\,, \qquad \hat{u}(\tau,\mathbf{k}) = a_{\mathbf{k}} u_k(\tau) + a_{-\mathbf{k}}^\dagger u_k^*(\tau)\,.$$</div>
+        <a class="eq-num" href="#eq-4-3" title="Ecuación (4.3)">(4.3)</a>
       </div>
     </div>
 
@@ -2780,7 +2936,7 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Las 2 Condiciones de Frontera: Wronskiano y Bunch–Davies (Frames 40 – 43)</div>
-      <p>Para fijar una solución única de la EDO de segundo orden $u_k'' + (k^2 - z''/z)u_k = 0$ necesitamos dos condiciones:</p>
+      <p>Para fijar una solución única de la EDO de segundo orden de Mukhanov–Sasaki $u_k'' + (k^2 - z''/z)u_k = 0$ (<a class="eq-ref" href="#eq-3-18">Ec. (3.18)</a>) necesitamos dos condiciones:</p>
       <ol>
         <li><strong>Normalización del Wronskiano (Frame 40):</strong>
           $$W[u_k, u_k^*] = 1 \iff \left[a_{\mathbf{k}},\, a_{\mathbf{k}'}^\dagger\right] = (2\pi)^3\delta(\mathbf{k} - \mathbf{k}')\,.$$
@@ -2790,9 +2946,10 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
           $|0\rangle$ es autoestado de $\hat{H}$ si y solo si:
           $$(u_k')^2 + \left(k^2 - \frac{z''}{z}\right)u_k^2 = 0 \iff u_k' = \pm i\left(k^2 - \frac{z''}{z}\right)^{1/2}u_k\,.$$
           Para cumplir $W = 1$ debemos elegir el <mark class="hl-blush"><strong>signo menos</strong></mark>. En el límite temprano $\tau \to -\infty$ (profundamente subhorizonte, $k^2 \gg |z''/z|$):
-          <div class="eq-box eq-highlight">
-            $$u_k' = -ik\,u_k \implies \lim_{\tau \to -\infty} u_k(\tau) = \frac{1}{\sqrt{2k}}e^{-ik\tau} \qquad \textbf{(Vacío de Bunch–Davies)}\,.$$
-          </div>
+          <div class="eq-box eq-highlight" id="eq-4-4" data-eq-num="4.4">
+        <div class="eq-math">$$u_k' = -ik\,u_k \implies \lim_{\tau \to -\infty} u_k(\tau) = \frac{1}{\sqrt{2k}}e^{-ik\tau} \qquad \textbf{(Vacío de Bunch–Davies)}\,.$$</div>
+        <a class="eq-num" href="#eq-4-4" title="Ecuación (4.4)">(4.4)</a>
+      </div>
         </li>
       </ol>
     </div>
@@ -2852,16 +3009,19 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
     <div class="pillar pillar-formal">
       <div class="pillar-title">Ecuación de Bessel, Funciones de Hankel $H_\nu^{(1,2)}$ y Solución Única (Frames 44 – 45)</div>
       <p>Parametrizando $z''/z \equiv (\nu^2 - 1/4)/\tau^2$ con $\nu$ aproximadamente constante (exacto en slow-roll de primer orden o ley de potencias), la ecuación de Mukhanov–Sasaki toma la forma de una ecuación de Bessel modificada por factor $\sqrt{-\tau}$:</p>
-      <div class="eq-box eq-highlight">
-        $$u_k(\tau) = \sqrt{-\tau}\left[c_1(k)H_\nu^{(1)}(-k\tau) + c_2(k)H_\nu^{(2)}(-k\tau)\right]\,.$$
+      <div class="eq-box eq-highlight" id="eq-4-5" data-eq-num="4.5">
+        <div class="eq-math">$$u_k(\tau) = \sqrt{-\tau}\left[c_1(k)H_\nu^{(1)}(-k\tau) + c_2(k)H_\nu^{(2)}(-k\tau)\right]\,.$$</div>
+        <a class="eq-num" href="#eq-4-5" title="Ecuación (4.5)">(4.5)</a>
       </div>
       <p>En el límite subhorizonte ($-k\tau \approx k/(aH) \gg 1$), el comportamiento asintótico de las funciones de Hankel es:</p>
-      <div class="eq-box">
-        $$H_\nu^{(1)}(-k\tau) \longrightarrow \sqrt{\frac{2}{\pi k(-\tau)}}\,e^{i(-k\tau - \pi\nu/2 - \pi/4)}\,, \qquad H_\nu^{(2)}(-k\tau) = \left[H_\nu^{(1)}(-k\tau)\right]^*\,.$$
+      <div class="eq-box" id="eq-4-6" data-eq-num="4.6">
+        <div class="eq-math">$$H_\nu^{(1)}(-k\tau) \longrightarrow \sqrt{\frac{2}{\pi k(-\tau)}}\,e^{i(-k\tau - \pi\nu/2 - \pi/4)}\,, \qquad H_\nu^{(2)}(-k\tau) = \left[H_\nu^{(1)}(-k\tau)\right]^*\,.$$</div>
+        <a class="eq-num" href="#eq-4-6" title="Ecuación (4.6)">(4.6)</a>
       </div>
       <p>Emparejando con la condición de Bunch–Davies $\lim_{\tau\to -\infty} u_k = \frac{1}{\sqrt{2k}}e^{-ik\tau}$ se fijan los coeficientes (<strong>Frame 45</strong>):</p>
-      <div class="eq-box eq-highlight">
-        $$c_1(k) = \frac{\sqrt{\pi}}{2}e^{i(\pi\nu/2 + \pi/4)}\,, \qquad c_2(k) = 0 \implies u_k(\tau) = \frac{\sqrt{\pi}}{2}e^{i(\pi\nu/2 + \pi/4)}\sqrt{-\tau}\,H_\nu^{(1)}(-k\tau)\,.$$
+      <div class="eq-box eq-highlight" id="eq-4-7" data-eq-num="4.7">
+        <div class="eq-math">$$c_1(k) = \frac{\sqrt{\pi}}{2}e^{i(\pi\nu/2 + \pi/4)}\,, \qquad c_2(k) = 0 \implies u_k(\tau) = \frac{\sqrt{\pi}}{2}e^{i(\pi\nu/2 + \pi/4)}\sqrt{-\tau}\,H_\nu^{(1)}(-k\tau)\,.$$</div>
+        <a class="eq-num" href="#eq-4-7" title="Ecuación (4.7)">(4.7)</a>
       </div>
     </div>
 
@@ -2975,20 +3135,24 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
 
     <div class="pillar pillar-formal">
       <div class="pillar-title">Definición, Análisis Dimensional y Resultado Superhorizonte (Frames 46 – 50)</div>
-      <div class="eq-box">
-        $$\langle \mathcal{R}_c(\mathbf{k}_1)\mathcal{R}_c(\mathbf{k}_2)\rangle \equiv (2\pi)^3\delta(\mathbf{k}_1 + \mathbf{k}_2)P_{\mathcal{R}_c}(k)\,, \qquad [P_{\mathcal{R}_c}] = M^{-3}\,.$$
+      <div class="eq-box" id="eq-5-1" data-eq-num="5.1">
+        <div class="eq-math">$$\langle \mathcal{R}_c(\mathbf{k}_1)\mathcal{R}_c(\mathbf{k}_2)\rangle \equiv (2\pi)^3\delta(\mathbf{k}_1 + \mathbf{k}_2)P_{\mathcal{R}_c}(k)\,, \qquad [P_{\mathcal{R}_c}] = M^{-3}\,.$$</div>
+        <a class="eq-num" href="#eq-5-1" title="Ecuación (5.1)">(5.1)</a>
       </div>
-      <div class="eq-box eq-highlight">
-        $$\mathcal{P}_{\mathcal{R}_c}(k) \equiv \frac{k^3}{2\pi^2}P_{\mathcal{R}_c}(k) = \frac{k^3}{2\pi^2}\left|\frac{u_k}{z}\right|^2 \quad (\text{adimensional})\,.$$
+      <div class="eq-box eq-highlight" id="eq-5-2" data-eq-num="5.2">
+        <div class="eq-math">$$\mathcal{P}_{\mathcal{R}_c}(k) \equiv \frac{k^3}{2\pi^2}P_{\mathcal{R}_c}(k) = \frac{k^3}{2\pi^2}\left|\frac{u_k}{z}\right|^2 \quad (\text{adimensional})\,.$$</div>
+        <a class="eq-num" href="#eq-5-2" title="Ecuación (5.2)">(5.2)</a>
       </div>
-      <p>En el límite superhorizonte ($k/(aH) \to 0$) usando la solución de Hankel exacta (<strong>Frame 48</strong>):</p>
-      <div class="eq-box">
-        $$\lim_{k/(aH)\to 0}\mathcal{P}_{\mathcal{R}_c}(k) = 2^{2\nu - 3}(1+\epsilon_H)^{1-2\nu}\left[\frac{\Gamma(\nu)}{\Gamma(3/2)}\right]^2\left(\frac{H}{2\pi}\right)^2\left(\frac{H}{\dot{\varphi}}\right)^2\left(\frac{k}{aH}\right)^{3-2\nu}\,.$$
+      <p>En el límite superhorizonte ($k/(aH) \to 0$) usando la solución de Hankel exacta (<a class="eq-ref" href="#eq-4-7">Ec. (4.7)</a>, <strong>Frame 48</strong>):</p>
+      <div class="eq-box" id="eq-5-3" data-eq-num="5.3">
+        <div class="eq-math">$$\lim_{k/(aH)\to 0}\mathcal{P}_{\mathcal{R}_c}(k) = 2^{2\nu - 3}(1+\epsilon_H)^{1-2\nu}\left[\frac{\Gamma(\nu)}{\Gamma(3/2)}\right]^2\left(\frac{H}{2\pi}\right)^2\left(\frac{H}{\dot{\varphi}}\right)^2\left(\frac{k}{aH}\right)^{3-2\nu}\,.$$</div>
+        <a class="eq-num" href="#eq-5-3" title="Ecuación (5.3)">(5.3)</a>
       </div>
       <p>A primer orden en slow-roll (<strong>Frames 49 – 50</strong>), $\frac{z''}{z} = \frac{1}{\tau^2}\left[2 + 3(\epsilon_H + \frac{1}{2}\eta_H)\right] \implies \nu = \frac{3}{2} + \epsilon_H + \frac{1}{2}\eta_H$, evaluando en el cruce de horizonte $k = aH$:</p>
-      <div class="eq-box eq-highlight">
-        $$\mathcal{P}_{\mathcal{R}_c} = \left.\left(\frac{H}{2\pi}\right)^2\left(\frac{H}{\dot{\varphi}}\right)^2\right|_{k=aH} = \frac{V}{24\pi^2 M_{\mathrm{P}}^4 \epsilon_V}\,,$$
-        $$n_{\mathcal{R}_c} - 1 \equiv \frac{d\ln\mathcal{P}_{\mathcal{R}_c}}{d\ln k} = 3 - 2\nu = -2\epsilon_H - \eta_H \approx -6\epsilon_V + 2\eta_V\,.$$
+      <div class="eq-box eq-highlight" id="eq-5-4" data-eq-num="5.4">
+        <div class="eq-math">$$\mathcal{P}_{\mathcal{R}_c} = \left.\left(\frac{H}{2\pi}\right)^2\left(\frac{H}{\dot{\varphi}}\right)^2\right|_{k=aH} = \frac{V}{24\pi^2 M_{\mathrm{P}}^4 \epsilon_V}\,,$$
+        $$n_{\mathcal{R}_c} - 1 \equiv \frac{d\ln\mathcal{P}_{\mathcal{R}_c}}{d\ln k} = 3 - 2\nu = -2\epsilon_H - \eta_H \approx -6\epsilon_V + 2\eta_V\,.$$</div>
+        <a class="eq-num" href="#eq-5-4" title="Ecuación (5.4)">(5.4)</a>
       </div>
     </div>
 
@@ -3044,18 +3208,22 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
     <div class="pillar pillar-formal">
       <div class="pillar-title">Espectro Tensorial $\mathcal{P}_h$, Inclinación $n_T$ y Razón $r$ (Frames 51 – 54)</div>
       <p>Cada una de las dos polarizaciones ($\lambda = 1, 2$ o $+, \times$) de $h_{ij}$ obedece exactamente la misma ecuación de Mukhanov–Sasaki reemplazando $z$ por $a$ (<strong>Frames 51–52</strong>):</p>
-      <div class="eq-box">
-        $$v_\lambda''(\tau,\mathbf{k}) + \left(k^2 - \frac{a''}{a}\right)v_\lambda(\tau,\mathbf{k}) = 0\,, \qquad \frac{a''}{a} \equiv \frac{1}{\tau^2}\left(\mu^2 - \frac{1}{4}\right)\,.$$
+      <div class="eq-box" id="eq-5-5" data-eq-num="5.5">
+        <div class="eq-math">$$v_\lambda''(\tau,\mathbf{k}) + \left(k^2 - \frac{a''}{a}\right)v_\lambda(\tau,\mathbf{k}) = 0\,, \qquad \frac{a''}{a} \equiv \frac{1}{\tau^2}\left(\mu^2 - \frac{1}{4}\right)\,.$$</div>
+        <a class="eq-num" href="#eq-5-5" title="Ecuación (5.5)">(5.5)</a>
       </div>
-      <div class="eq-box">
-        $$\frac{a''}{a} = 2(aH)^2\left(1 - \frac{\epsilon_H}{2}\right)\,, \quad (aH)^2 = \frac{1 + 2\epsilon_H}{\tau^2} \implies \mu^2 = \frac{9}{4} + 3\epsilon_H \implies \mu \approx \frac{3}{2} + \epsilon_H\,.$$
+      <div class="eq-box" id="eq-5-6" data-eq-num="5.6">
+        <div class="eq-math">$$\frac{a''}{a} = 2(aH)^2\left(1 - \frac{\epsilon_H}{2}\right)\,, \quad (aH)^2 = \frac{1 + 2\epsilon_H}{\tau^2} \implies \mu^2 = \frac{9}{4} + 3\epsilon_H \implies \mu \approx \frac{3}{2} + \epsilon_H\,.$$</div>
+        <a class="eq-num" href="#eq-5-6" title="Ecuación (5.6)">(5.6)</a>
       </div>
       <p>Sumando las dos polarizaciones ($\sum_{\lambda=1}^2 \langle h_\lambda(\mathbf{k}_1)h_\lambda(\mathbf{k}_2)\rangle = (2\pi)^3\delta(\mathbf{k}_1+\mathbf{k}_2)\frac{2\pi^2}{k^3}\mathcal{P}_h(k)$; ver la fe de erratas del Frame 53 más abajo):</p>
-      <div class="eq-box eq-highlight">
-        $$\mathcal{P}_h(k) = \left(\frac{H}{2\pi}\right)^2\left(\frac{8}{M_{\mathrm{P}}^2}\right)\left(\frac{k}{aH}\right)^{3-2\mu}\,, \qquad n_T \equiv \frac{d\ln\mathcal{P}_h}{d\ln k} = 3 - 2\mu = -2\epsilon_H\,.$$
+      <div class="eq-box eq-highlight" id="eq-5-7" data-eq-num="5.7">
+        <div class="eq-math">$$\mathcal{P}_h(k) = \left(\frac{H}{2\pi}\right)^2\left(\frac{8}{M_{\mathrm{P}}^2}\right)\left(\frac{k}{aH}\right)^{3-2\mu}\,, \qquad n_T \equiv \frac{d\ln\mathcal{P}_h}{d\ln k} = 3 - 2\mu = -2\epsilon_H\,.$$</div>
+        <a class="eq-num" href="#eq-5-7" title="Ecuación (5.7)">(5.7)</a>
       </div>
-      <div class="eq-box eq-highlight">
-        $$r \equiv \frac{\mathcal{P}_h}{\mathcal{P}_{\mathcal{R}_c}} \approx \frac{8}{M_{\mathrm{P}}^2}\left(\frac{\dot{\varphi}}{H}\right)^2 \approx 16\epsilon_H \approx 16\epsilon_V\,, \qquad \text{Relación de consistencia: } r = -8 n_T\,.$$
+      <div class="eq-box eq-highlight" id="eq-5-8" data-eq-num="5.8">
+        <div class="eq-math">$$r \equiv \frac{\mathcal{P}_h}{\mathcal{P}_{\mathcal{R}_c}} \approx \frac{8}{M_{\mathrm{P}}^2}\left(\frac{\dot{\varphi}}{H}\right)^2 \approx 16\epsilon_H \approx 16\epsilon_V\,, \qquad \text{Relación de consistencia: } r = -8 n_T\,.$$</div>
+        <a class="eq-num" href="#eq-5-8" title="Ecuación (5.8)">(5.8)</a>
       </div>
     </div>
 
@@ -3063,7 +3231,7 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
       <summary>Derivación paso a paso: acción tensorial, normalización $v_\lambda = \frac{M_{\mathrm{P}}}{2}a h_\lambda$, $\mu^2 = \frac{9}{4}+3\epsilon_H$, $\mathcal{P}_h$ y $r = -8n_T$</summary>
       <div class="derivation-body">
         <ol>
-          <li><strong>Normalización canónica de $h_{ij}$:</strong> Expandiendo $S_{\mathrm{EH}} = \frac{M_{\mathrm{P}}^2}{2}\int d^4x\sqrt{-g}\,R$ a segundo orden en $h_{ij}$ y descomponiendo $h_{ij} = \sum_{\lambda=1}^2 h_\lambda e_{ij}^\lambda$ con tensores de polarización ortonormales $e_{ij}^\lambda e^{ij\,\lambda'} = \delta^{\lambda\lambda'}$ (como en el Frame 53):
+          <li><strong>Normalización canónica de $h_{ij}$:</strong> Expandiendo $S_{\mathrm{EH}}$ (<a class="eq-ref" href="#eq-1-7">Ec. (1.7)</a>) a segundo orden en $h_{ij}$ y descomponiendo $h_{ij} = \sum_{\lambda=1}^2 h_\lambda e_{ij}^\lambda$ con tensores de polarización ortonormales $e_{ij}^\lambda e^{ij\,\lambda'} = \delta^{\lambda\lambda'}$ (como en el Frame 53):
             $$S_2^{(\mathrm{tensor})} = \frac{M_{\mathrm{P}}^2}{8}\int d\tau\,d^3x\,a^2\left[(h_{ij}')^2 - (\nabla h_{ij})^2\right] = \sum_{\lambda=1}^2 \frac{1}{2}\int d\tau\,d^3x\left[(v_\lambda')^2 - (\nabla v_\lambda)^2 + \frac{a''}{a}v_\lambda^2\right]\,,$$
             donde $v_\lambda \equiv \frac{M_{\mathrm{P}}}{2}a h_\lambda$ (con $h_\lambda = \frac{2}{M_{\mathrm{P}}}(v_\lambda/a)$). Para un campo escalar canónico sin masa en de Sitter, cada polarización adquiere $\mathcal{P}_{v_\lambda/a} = (H/2\pi)^2$, luego cada modo aporta $\mathcal{P}_{h_\lambda} = \frac{4}{M_{\mathrm{P}}^2}\left(\frac{H}{2\pi}\right)^2$. Sumando las $2$ polarizaciones ($\lambda = 1, 2$) se obtiene $\mathcal{P}_h = \sum_{\lambda=1}^2 \mathcal{P}_{h_\lambda} = \frac{8}{M_{\mathrm{P}}^2}\left(\frac{H}{2\pi}\right)^2$. <em>(Nota de convención: si se normalizan las polarizaciones con $e_{ij}^\lambda e^{ij\,\lambda'} = 2\delta^{\lambda\lambda'}$, entonces $v_\lambda = \frac{M_{\mathrm{P}}}{\sqrt{2}}a h_\lambda$ da $\mathcal{P}_{h_\lambda} = \frac{2}{M_{\mathrm{P}}^2}(H/2\pi)^2$ y $\langle h_{ij}h^{ij}\rangle = 2\sum_\lambda\langle h_\lambda h_\lambda\rangle$ produce exactamente el mismo resultado total $\mathcal{P}_h = \frac{8}{M_{\mathrm{P}}^2}(H/2\pi)^2$.)</em></li>
           <li><strong>Cálculo de $a''/a$ y $\mu$ (Frame 52):</strong>
@@ -3073,7 +3241,7 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
             Por tanto $\mu = \frac{3}{2}\sqrt{1 + \frac{4}{3}\epsilon_H} \approx \frac{3}{2} + \epsilon_H$.</li>
           <li><strong>Tilt tensorial $n_T$, razón $r$ y relación de consistencia (Frames 53 – 54):</strong>
             $$n_T = 3 - 2\mu = 3 - 2\left(\frac{3}{2} + \epsilon_H\right) = -2\epsilon_H\,.$$
-            Dividiendo $\mathcal{P}_h$ entre $\mathcal{P}_{\mathcal{R}_c}$ en $k = aH$:
+            Dividiendo $\mathcal{P}_h$ (<a class="eq-ref" href="#eq-5-7">Ec. (5.7)</a>) entre $\mathcal{P}_{\mathcal{R}_c}$ (<a class="eq-ref" href="#eq-5-4">Ec. (5.4)</a>) en $k = aH$:
             $$r \equiv \frac{\mathcal{P}_h}{\mathcal{P}_{\mathcal{R}_c}} = \frac{(H/2\pi)^2(8/M_{\mathrm{P}}^2)}{(H/2\pi)^2(H/\dot{\varphi})^2} = \frac{8}{M_{\mathrm{P}}^2}\left(\frac{\dot{\varphi}}{H}\right)^2 = 16\left(\frac{\dot{\varphi}^2}{2M_{\mathrm{P}}^2 H^2}\right) = 16\epsilon_H \approx 16\epsilon_V\,.$$
             Combinando $r = 16\epsilon_H$ con $n_T = -2\epsilon_H$ obtenemos la célebre <strong>relación de consistencia de inflación de campo único estándar</strong>:
             $$r = -8 n_T\,.$$
@@ -3114,18 +3282,19 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
           </header>
           <div class="col-full">
     <p>
-      Ya justificamos desde primeros principios cada fórmula que aparecía sin demostrar en el <strong>Frame 1</strong>. Ahora el algoritmo completo es transparente:
+      Ya justificamos desde primeros principios cada fórmula que aparecía sin demostrar en el <strong>Frame 1</strong> (<a class="eq-ref" href="#eq-0-1">Ec. (0.1)</a>–<a class="eq-ref" href="#eq-0-4">Ec. (0.4)</a>). Ahora el algoritmo completo (<a class="eq-ref" href="#eq-5-9">Ec. (5.9)</a>) es transparente:
     </p>
-    <div class="eq-box eq-highlight">
-      $$\text{Dado } V(\phi)\;\longrightarrow\;
+    <div class="eq-box eq-highlight" id="eq-5-9" data-eq-num="5.9">
+        <div class="eq-math">$$\text{Dado } V(\phi)\;\longrightarrow\;
       \underbrace{\epsilon_V = \frac{M_{\mathrm{P}}^2}{2}\left(\frac{V'}{V}\right)^2,\;\eta_V = M_{\mathrm{P}}^2\frac{V''}{V}}_{\text{Frames 11–13}}
       \;\longrightarrow\;
       \underbrace{\epsilon_V(\phi_{\mathrm{end}}) \approx 1}_{\text{Frame 3}}
       \;\longrightarrow\;
       \underbrace{N = \int_{\phi_{\mathrm{end}}}^{\phi_*}\frac{V}{M_{\mathrm{P}}^2 V'}d\phi \approx 60}_{\text{Frames 10–12}}
       \;\longrightarrow\;
-      \underbrace{\mathcal{P}_s,\; n_s,\; r}_{\text{Frames 48–54}}\,.$$
-    </div>
+      \underbrace{\mathcal{P}_s,\; n_s,\; r}_{\text{Frames 48–54}}\,.$$</div>
+        <a class="eq-num" href="#eq-5-9" title="Ecuación (5.9)">(5.9)</a>
+      </div>
   </div>
           
         <footer class="sheet-footer">
@@ -3230,11 +3399,12 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
           $$\epsilon_V = \frac{p}{4N + p}\,, \qquad \eta_V = \frac{2(p - 1)}{4N + p}\,.$$
         </li>
         <li><strong>Paso (iv) — Fórmulas generales $(n_s, r)$ y normalización de $M$:</strong>
-          <div class="eq-box eq-highlight">
-            $$n_s = 1 - 6\epsilon_V + 2\eta_V = 1 - \frac{2(p + 2)}{4N + p}\,, \qquad
-            r = 16\epsilon_V = \frac{16p}{4N + p}\,.$$
-          </div>
-          Fijando $\mathcal{P}_s = \frac{V(\phi_*)}{24\pi^2 M_{\mathrm{P}}^4 \epsilon_V} \approx 2.1\times 10^{-9}$ se obtiene la escala del potencial:
+          <div class="eq-box eq-highlight" id="eq-6-1" data-eq-num="6.1">
+        <div class="eq-math">$$n_s = 1 - 6\epsilon_V + 2\eta_V = 1 - \frac{2(p + 2)}{4N + p}\,, \qquad
+            r = 16\epsilon_V = \frac{16p}{4N + p}\,.$$</div>
+        <a class="eq-num" href="#eq-6-1" title="Ecuación (6.1)">(6.1)</a>
+      </div>
+          Fijando $\mathcal{P}_s = \frac{V(\phi_*)}{24\pi^2 M_{\mathrm{P}}^4 \epsilon_V} \approx 2.1\times 10^{-9}$ (<a class="eq-ref" href="#eq-5-4">Ec. (5.4)</a>) se obtiene la escala del potencial:
           $$M = \left[12\pi^2 p^2\,(2.1\times 10^{-9})\,\left(\frac{\phi_*}{M_{\mathrm{P}}}\right)^{-(p+2)}\right]^{1/4} M_{\mathrm{P}}\,.$$
         </li>
         <li><strong>Sustitución de valores de tesis ($N = 60$):</strong> Evaluando las expresiones anteriores en $p = \frac{2}{3}$ y $p = \frac{4}{3}$:
@@ -3311,9 +3481,12 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
         <li><strong>Paso (iv) — Observables cosmológicos (orden dominante en $1/N$ vs. cálculo exacto):</strong> Como $x_* \approx \frac{3}{4N}$:
           $$\epsilon_V \approx \frac{4}{3}x_*^2 \approx \frac{3}{4N^2} \approx 2.08\times 10^{-4}\,, \qquad \eta_V \approx -\frac{4}{3}x_* \approx -\frac{1}{N} \approx -0.0167\,.$$
           Por lo tanto:
-          <div class="eq-box eq-highlight">$$n_s \approx 1 - 6\epsilon_V + 2\eta_V \approx 1 - \frac{2}{N} \approx 0.9667\,, \qquad r \approx 16\epsilon_V \approx \frac{12}{N^2} \approx 0.0033$$</div>
+          <div class="eq-box eq-highlight" id="eq-6-2" data-eq-num="6.2">
+        <div class="eq-math">$$n_s \approx 1 - 6\epsilon_V + 2\eta_V \approx 1 - \frac{2}{N} \approx 0.9667\,, \qquad r \approx 16\epsilon_V \approx \frac{12}{N^2} \approx 0.0033$$</div>
+        <a class="eq-num" href="#eq-6-2" title="Ecuación (6.2)">(6.2)</a>
+      </div>
           (con $x_* \approx 0.01165$ exacto se obtiene $n_s \approx 0.9678$, $r \approx 0.0030$, coincidente con el Simulador 4). Y $\mathcal{P}_s \approx \frac{V_0 N^2}{18\pi^2 M_{\mathrm{P}}^4} \approx 2.1\times 10^{-9} \implies V_0^{1/4} \approx 3.19\times 10^{-3}\,M_{\mathrm{P}} \approx 7.8\times 10^{15}\,\mathrm{GeV}$ ($7.6\times 10^{15}\,\mathrm{GeV}$ exacto).<br>
-          <strong>Veredicto observacional:</strong> Con $(n_s \approx 0.967,\, r \approx 0.0033)$, <mark class="hl-ochre">el modelo de Starobinsky yace en el <strong>centro exacto</strong> de la región permitida al 68% CL por Planck + BICEP/Keck</mark>!
+          <strong>Veredicto observacional:</strong> Con $(n_s \approx 0.967,\, r \approx 0.0033)$ de la <a class="eq-ref" href="#eq-6-2">Ec. (6.2)</a>, <mark class="hl-ochre">el modelo de Starobinsky yace en el <strong>centro exacto</strong> de la región permitida al 68% CL por Planck + BICEP/Keck</mark>!
         </li>
       </ol>
     </div>
@@ -3355,8 +3528,8 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
         Manteniendo $M_{\mathrm{P}}$ explícita y denotando las derivadas respecto al campo con subíndice ($V_\phi \equiv \partial_\phi V$) para reservar la prima ($' \equiv d/d\tau$) al tiempo conforme $d\tau = dt/a$:
       </p>
       <ul>
-        <li><strong>Fondo exacto:</strong> se integran $H^2 = \frac{1}{3M_{\mathrm{P}}^2}\left[V(\phi) + \frac{1}{2}\dot{\phi}^2\right]$ y $\ddot{\phi} + 3H\dot{\phi} = -V_\phi$ desde $t_{\mathrm{ini}} = 0$ hasta el fin de inflación $t_{\mathrm{end}}$ (cuando $\epsilon_H = 1$).</li>
-        <li><strong>Perturbaciones $u_k$ y $v_k$ en dos etapas:</strong> (i) profundamente dentro del horizonte ($t \in [0.001\,h_c(k),\, 0.05\,h_c(k)]$, con $h_c(k)$ el tiempo de cruce $k=aH$), se impone el vacío de Bunch–Davies $u_k, v_k \to \frac{1}{\sqrt{2k}}e^{-ik\tau}$ con $\tau \simeq -(aH)^{-1}$; (ii) desde $0.05\,h_c(k)$ hasta $3\,h_c(k)$ (régimen superhorizonte congelado), se integran las ecuaciones completas en $t$ para $k \in [10^{-4}, 10]\,\mathrm{Mpc}^{-1}$.</li>
+        <li><strong>Fondo exacto:</strong> se integran $H^2 = \frac{1}{3M_{\mathrm{P}}^2}\left[V(\phi) + \frac{1}{2}\dot{\phi}^2\right]$ (<a class="eq-ref" href="#eq-2-6">Ec. (2.6)</a>) y $\ddot{\phi} + 3H\dot{\phi} = -V_\phi$ (<a class="eq-ref" href="#eq-2-2">Ec. (2.2)</a>) desde $t_{\mathrm{ini}} = 0$ hasta el fin de inflación $t_{\mathrm{end}}$ (cuando $\epsilon_H = 1$, <a class="eq-ref" href="#eq-1-5">Ec. (1.5)</a>).</li>
+        <li><strong>Perturbaciones $u_k$ y $v_k$ en dos etapas:</strong> (i) profundamente dentro del horizonte ($t \in [0.001\,h_c(k),\, 0.05\,h_c(k)]$, con $h_c(k)$ el tiempo de cruce $k=aH$), se impone el vacío de Bunch–Davies $u_k, v_k \to \frac{1}{\sqrt{2k}}e^{-ik\tau}$ (<a class="eq-ref" href="#eq-4-4">Ec. (4.4)</a>) con $\tau \simeq -(aH)^{-1}$; (ii) desde $0.05\,h_c(k)$ hasta $3\,h_c(k)$ (régimen superhorizonte congelado), se integran las ecuaciones completas (<a class="eq-ref" href="#eq-3-18">Ec. (3.18)</a> y <a class="eq-ref" href="#eq-5-5">Ec. (5.5)</a>) en $t$ para $k \in [10^{-4}, 10]\,\mathrm{Mpc}^{-1}$.</li>
         <li><strong>Ajuste espectral:</strong> los espectros $\mathcal{P}_s(k)$ y $\mathcal{P}_t(k)$ se ajustan con leyes de potencias con <em>running</em> ($\alpha_s, \alpha_t$) en las escalas pivote $k_* = 0.05\,\mathrm{Mpc}^{-1}$ (para $A_s, n_s$) y $k_* = 0.002\,\mathrm{Mpc}^{-1}$ (para $r, n_s$).</li>
       </ul>
     </div>
@@ -3367,7 +3540,7 @@ body.presentation-mode .section-block:not(.has-active-slide) { display: none; }
         Ambos resultados son físicamente idénticos y siempre producen <strong>$r \simeq 16\epsilon$</strong> en el límite <em>slow-roll</em>. La diferencia en el prefactor ($8$ vs. $1$) proviene únicamente de cómo se normaliza el espectro tensorial:
       </p>
       <ul>
-        <li>En este mini-curso (Cap. 5), $\mathcal{P}_h$ representa la potencia tensorial <strong>total sumada sobre las dos polarizaciones independientes</strong> ($+, \times$) y con la convención estándar $\mathcal{P}_h = 2\,\mathcal{P}_{h_{+,\times}} \approx \frac{8H^2}{(2\pi)^2 M_{\mathrm{P}}^2} = \frac{2H^2}{\pi^2 M_{\mathrm{P}}^2}$. Al dividir entre $\mathcal{P}_{\mathcal{R}_c} \approx \frac{H^2}{8\pi^2 M_{\mathrm{P}}^2 \epsilon}$, resulta directamente $r \equiv \frac{\mathcal{P}_h}{\mathcal{P}_{\mathcal{R}_c}} \approx 16\epsilon$.</li>
+        <li>En este mini-curso (Cap. 5), $\mathcal{P}_h$ representa la potencia tensorial <strong>total sumada sobre las dos polarizaciones independientes</strong> ($+, \times$) y con la convención estándar $\mathcal{P}_h = 2\,\mathcal{P}_{h_{+,\times}} \approx \frac{8H^2}{(2\pi)^2 M_{\mathrm{P}}^2} = \frac{2H^2}{\pi^2 M_{\mathrm{P}}^2}$ (<a class="eq-ref" href="#eq-5-7">Ec. (5.7)</a>). Al dividir entre $\mathcal{P}_{\mathcal{R}_c} \approx \frac{H^2}{8\pi^2 M_{\mathrm{P}}^2 \epsilon}$, resulta directamente $r \equiv \frac{\mathcal{P}_h}{\mathcal{P}_{\mathcal{R}_c}} \approx 16\epsilon$ (<a class="eq-ref" href="#eq-5-8">Ec. (5.8)</a>).</li>
         <li>En el paper [25], la función de modo tensorial $v_k = a h$ se define para una amplitud sin incluir el factor $2$ de polarizaciones ni el factor $4$ de normalización tensorial, de modo que en <em>slow-roll</em> se obtiene $P_{\mathrm{T}} \simeq \left(\frac{H}{2\pi M_{\mathrm{P}}}\right)^2 = \frac{1}{8}\mathcal{P}_h$. Por ello, para recuperar el cociente físico observable entre energía tensorial total y escalar, el paper define $r = 8\,\frac{P_{\mathrm{T}}}{P_{\mathrm{S}}}$, que al evaluar $P_{\mathrm{T}}/P_{\mathrm{S}} \simeq 2\epsilon$ reproduce exactamente $r \simeq 16\epsilon$.</li>
       </ul>
     </div>
@@ -4923,6 +5096,174 @@ document.addEventListener('DOMContentLoaded', () => {
     dets.forEach((d, idx) => {
       if (typeof _prevDetailsStates[idx] === 'boolean') d.open = _prevDetailsStates[idx];
     });
+  });
+
+  // ---------- 12. Referencias a Ecuaciones y Previsualización estilo Lector PDF ----------
+  const eqPopover = document.createElement('div');
+  eqPopover.id = 'eq-preview-popover';
+  eqPopover.setAttribute('role', 'tooltip');
+  eqPopover.innerHTML =
+    '<div class="eq-pop-header">' +
+      '<span class="eq-pop-title"></span>' +
+      '<span class="eq-pop-hint">Clic para ir a la ecuación</span>' +
+    '</div>' +
+    '<div class="eq-pop-body"></div>';
+  document.body.appendChild(eqPopover);
+
+  let eqShowTimer = null;
+  let eqHideTimer = null;
+  let activeEqTrigger = null;
+
+  function navigateToEquation(eqId) {
+    const target = document.getElementById(eqId);
+    if (!target) return;
+    hideEqPopover(true);
+
+    // Si estamos en modo presentación, cambiar primero a la hoja que contiene la ecuación
+    if (body.classList.contains('presentation-mode')) {
+      const parentSlide = target.closest('.pres-slide');
+      if (parentSlide) {
+        const slideIdx = slides.indexOf(parentSlide);
+        if (slideIdx !== -1 && slideIdx !== currentSlide) {
+          showSlide(slideIdx);
+        }
+      }
+    }
+
+    // Abrir <details> ancestros si existiera alguno cerrado
+    let el = target.parentElement;
+    while (el) {
+      if (el.tagName === 'DETAILS' && !el.open) el.open = true;
+      el = el.parentElement;
+    }
+
+    setTimeout(() => {
+      target.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'center'
+      });
+      target.classList.remove('eq-flash');
+      void target.offsetWidth;
+      target.classList.add('eq-flash');
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + eqId);
+      }
+    }, body.classList.contains('presentation-mode') ? 80 : 10);
+  }
+
+  function showEqPopover(triggerEl, eqId) {
+    const target = document.getElementById(eqId);
+    if (!target) return;
+    const eqNum = target.dataset.eqNum || '';
+    const sheet = target.closest('.book-sheet');
+    const sheetNum = sheet ? sheet.dataset.sheet : '';
+    const titleEl = sheet ? sheet.querySelector('.sheet-title') : null;
+    const sheetLabel = titleEl
+      ? titleEl.textContent.replace(/\s+/g, ' ').trim().slice(0, 42)
+      : (sheetNum ? `Hoja ${sheetNum}` : '');
+
+    eqPopover.querySelector('.eq-pop-title').textContent =
+      `Ecuación (${eqNum})` + (sheetNum ? ` · Hoja ${sheetNum}` : '');
+    eqPopover.querySelector('.eq-pop-hint').textContent =
+      sheetLabel ? `${sheetLabel} · Clic para ir` : 'Clic para ir';
+
+    const popBody = eqPopover.querySelector('.eq-pop-body');
+    const mathSrc = target.querySelector('.eq-math');
+    popBody.innerHTML = mathSrc ? mathSrc.innerHTML : target.innerHTML;
+
+    // Medir y posicionar cerca del enlace sin salir de la ventana
+    eqPopover.style.display = 'block';
+    eqPopover.classList.remove('visible');
+    eqPopover.style.left = '12px';
+    eqPopover.style.top = '12px';
+
+    const rect = triggerEl.getBoundingClientRect();
+    const popRect = eqPopover.getBoundingClientRect();
+    const margin = 12;
+    const gap = 8;
+
+    let left = rect.left + rect.width / 2 - popRect.width / 2;
+    left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+
+    let top = rect.top - popRect.height - gap;
+    if (top < margin) {
+      top = rect.bottom + gap;
+    }
+    if (top + popRect.height > window.innerHeight - margin) {
+      top = Math.max(margin, window.innerHeight - popRect.height - margin);
+    }
+
+    eqPopover.style.left = `${Math.round(left)}px`;
+    eqPopover.style.top = `${Math.round(top)}px`;
+    requestAnimationFrame(() => eqPopover.classList.add('visible'));
+    activeEqTrigger = triggerEl;
+  }
+
+  function hideEqPopover(immediate) {
+    clearTimeout(eqShowTimer);
+    clearTimeout(eqHideTimer);
+    const closeNow = () => {
+      eqPopover.classList.remove('visible');
+      eqPopover.style.display = 'none';
+      activeEqTrigger = null;
+    };
+    if (immediate) {
+      closeNow();
+    } else {
+      eqHideTimer = setTimeout(closeNow, 160);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a.eq-ref, a.eq-num');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('#eq-')) {
+      e.preventDefault();
+      navigateToEquation(href.slice(1));
+    }
+  });
+
+  document.addEventListener('mouseover', (e) => {
+    const ref = e.target.closest('a.eq-ref');
+    if (!ref) return;
+    const href = ref.getAttribute('href') || '';
+    if (!href.startsWith('#eq-')) return;
+    clearTimeout(eqHideTimer);
+    clearTimeout(eqShowTimer);
+    eqShowTimer = setTimeout(() => showEqPopover(ref, href.slice(1)), 90);
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    const ref = e.target.closest('a.eq-ref');
+    if (!ref) return;
+    const toEl = e.relatedTarget;
+    if (toEl && (eqPopover.contains(toEl) || ref.contains(toEl))) return;
+    hideEqPopover(false);
+  });
+
+  eqPopover.addEventListener('mouseenter', () => clearTimeout(eqHideTimer));
+  eqPopover.addEventListener('mouseleave', (e) => {
+    if (activeEqTrigger && e.relatedTarget && activeEqTrigger.contains(e.relatedTarget)) return;
+    hideEqPopover(false);
+  });
+
+  document.addEventListener('focusin', (e) => {
+    const ref = e.target.closest('a.eq-ref');
+    if (!ref) return;
+    const href = ref.getAttribute('href') || '';
+    if (href.startsWith('#eq-')) showEqPopover(ref, href.slice(1));
+  });
+  document.addEventListener('focusout', (e) => {
+    if (e.target.closest('a.eq-ref')) hideEqPopover(false);
+  });
+
+  window.addEventListener('scroll', () => {
+    if (activeEqTrigger) hideEqPopover(true);
+  }, { passive: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && activeEqTrigger) hideEqPopover(true);
   });
 
   // Initial render
